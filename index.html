@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>제휴주문 접수현황 대시보드 | 2026년 5월</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Apple SD Gothic Neo','Malgun Gothic',sans-serif;background:#eef0f4;color:#1e2330;font-size:15px;}
+.header{background:linear-gradient(135deg,#0f1f3d 0%,#1a3a6e 100%);color:#fff;padding:20px 32px;display:flex;align-items:center;justify-content:space-between;}
+.header h1{font-size:22px;font-weight:800;letter-spacing:-0.5px;}
+.header p{font-size:13px;color:#94aed4;margin-top:3px;}
+.hright{text-align:right;font-size:13px;color:#94aed4;line-height:1.9;}
+.hright strong{color:#fff;}
+.badge{background:#e94560;color:#fff;padding:3px 10px;border-radius:12px;font-size:11px;font-weight:800;margin-left:8px;vertical-align:middle;}
+.upd{background:#1a3a6e;color:#94aed4;font-size:11px;padding:6px 32px;text-align:right;}
+.wrap{padding:18px 26px;}
+.sec{font-size:12px;font-weight:700;color:#6b7a99;letter-spacing:.8px;text-transform:uppercase;margin:20px 0 10px;display:flex;align-items:center;gap:8px;}
+.sec::after{content:'';flex:1;height:1px;background:#d8dde8;}
+.card{background:#fff;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.07);}
+
+/* KPI */
+.kpi-row{display:grid;grid-template-columns:repeat(6,1fr);gap:11px;}
+.kpi{padding:18px 18px 14px;border-radius:12px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.07);border-top:4px solid #d8dde8;}
+.kpi.cb{border-color:#2563eb;}.kpi.cg{border-color:#16a34a;}.kpi.co{border-color:#ea580c;}
+.kpi.cr{border-color:#dc2626;}.kpi.cp{border-color:#7c3aed;}.kpi.ct{border-color:#0891b2;}
+.kpi-label{font-size:12px;font-weight:700;color:#6b7a99;margin-bottom:5px;}
+.kpi-num{font-size:34px;font-weight:900;line-height:1;color:#1e2330;}
+.kpi-rate{display:inline-block;margin-top:6px;font-size:12px;font-weight:700;padding:3px 8px;border-radius:6px;}
+.kpi-sub{font-size:11px;color:#9aaabb;margin-top:5px;}
+.bb{background:#eff6ff;color:#1d4ed8;}.bg{background:#f0fdf4;color:#15803d;}.bo{background:#fff7ed;color:#c2410c;}
+.br{background:#fef2f2;color:#b91c1c;}.bp{background:#f5f3ff;color:#6d28d9;}.bt{background:#ecfeff;color:#0e7490;}
+
+/* 2단 */
+.r2{display:grid;gap:13px;}
+.r2.c64{grid-template-columns:6fr 4fr;}
+.r2.c55{grid-template-columns:1fr 1fr;}
+
+/* 상담센터 */
+.cbox{display:grid;grid-template-columns:repeat(3,1fr);}
+.cpad{padding:18px 20px;}
+.cpad h3{font-size:16px;font-weight:800;color:#1e2330;margin-bottom:13px;display:flex;align-items:center;gap:7px;}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;}
+.da{background:#2563eb;}.dt{background:#16a34a;}.ds{background:#7c3aed;}
+.crow{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid #f1f3f7;font-size:14px;}
+.crow:last-child{border-bottom:none;}
+.cl{color:#6b7a99;}.cv{font-weight:700;font-size:15px;}
+.pb-wrap{height:8px;background:#eef0f4;border-radius:20px;margin-top:11px;overflow:hidden;}
+.pb{height:100%;border-radius:20px;}
+.pb-lbl{font-size:12px;font-weight:700;text-align:right;margin-top:4px;}
+.sep{width:1px;background:#eef0f4;}
+
+/* 차트 */
+.ccard{padding:18px 20px;}
+.ccard h3{font-size:15px;font-weight:700;color:#1e2330;margin-bottom:12px;}
+
+/* 테이블 */
+.tcard{padding:18px 22px;}
+.tcard h3{font-size:15px;font-weight:700;color:#1e2330;margin-bottom:12px;}
+table{width:100%;border-collapse:collapse;}
+th{background:#f3f5f9;padding:9px 10px;font-size:12px;font-weight:700;color:#4b5670;border-bottom:2px solid #d8dde8;text-align:center;white-space:nowrap;}
+th:first-child{text-align:left;}
+td{padding:9px 10px;font-size:13px;border-bottom:1px solid #eef0f4;text-align:center;color:#1e2330;white-space:nowrap;}
+td:first-child{text-align:left;font-weight:600;}
+tr:hover td{background:#f8f9fc;}
+.tr-total td{background:#eef0f4!important;font-weight:800;font-size:13px;border-top:2px solid #c9cfd9;}
+.tr-sub td{font-size:12px;color:#6b7a99;background:#fafbfd;}
+.tr-sub td:first-child{padding-left:24px;font-weight:500;}
+.yoy-up{color:#15803d;font-weight:800;}.yoy-down{color:#b91c1c;font-weight:800;}
+.yoy-cell-up{background:#f0fdf4;}.yoy-cell-down{background:#fef2f2;}.yoy-cell-new{background:#f5f3ff;color:#6d28d9;font-weight:800;}
+.pill{display:inline-block;padding:3px 9px;border-radius:12px;font-size:11px;font-weight:700;}
+.p-blue{background:#eff6ff;color:#1d4ed8;}.p-green{background:#f0fdf4;color:#15803d;}
+.p-red{background:#fef2f2;color:#b91c1c;}.p-orange{background:#fff7ed;color:#c2410c;}.p-purple{background:#f5f3ff;color:#6d28d9;}
+
+/* POC */
+.poc-wrap{display:flex;flex-direction:column;gap:13px;}
+.poc{padding:18px 20px;}
+.poc-name{font-size:17px;font-weight:800;margin-bottom:12px;display:flex;align-items:baseline;gap:8px;}
+.poc-sub{font-size:12px;font-weight:400;color:#9aaabb;}
+.poc-row{display:flex;justify-content:space-between;font-size:14px;padding:6px 0;border-bottom:1px solid #f1f3f7;color:#6b7a99;}
+.poc-row span:last-child{font-weight:700;color:#1e2330;font-size:15px;}
+.pb10{height:10px;background:#eef0f4;border-radius:20px;margin-top:12px;overflow:hidden;}
+.pbar{height:100%;border-radius:20px;}
+
+/* 합계바 */
+.sumbar{padding:14px 20px;display:flex;align-items:center;gap:24px;flex-wrap:wrap;}
+.si-lbl{font-size:11px;color:#9aaabb;font-weight:600;}
+.si-val{font-size:26px;font-weight:900;line-height:1.1;}
+.vd{width:1px;background:#eef0f4;height:40px;}
+
+/* 인사이트 */
+.ibox{padding:13px 16px;border-radius:10px;border-left:4px solid #ea580c;background:#fff7ed;font-size:13px;color:#7c2d12;line-height:1.7;margin-top:13px;}
+.ibox strong{color:#c2410c;}
+
+/* 전년비 테이블 */
+.yoy-row-25 td{background:#f8f9fc;color:#6b7a99;font-size:13px;}
+.yoy-row-26 td{font-size:13px;font-weight:600;}
+.yoy-row-diff td{font-size:12px;font-weight:700;}
+
+footer{text-align:center;padding:14px;color:#9aaabb;font-size:11px;border-top:1px solid #d8dde8;margin-top:14px;}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div>
+    <h1>제휴주문 접수현황 대시보드 <span class="badge">MAY 2026</span></h1>
+    <p>피에스앤마케팅 · 제휴영업팀</p>
+  </div>
+  <div class="hright">
+    <div>기준일 <strong>2026년 5월 14일</strong></div>
+    <div>영업일 <strong>8일</strong> 경과 / 목표 21일</div>
+    <div>출처: 접수현황_5월 · 배정현황 · 실적현황_26·25년</div>
+  </div>
+</div>
+<div class="upd">최종 업데이트 2026년 05월 16일 03:24</div>
+
+<div class="wrap">
+
+<!-- ① KPI -->
+<div class="sec">📋 5월 누적 접수현황</div>
+<div class="kpi-row">
+  <div class="kpi cb"><div class="kpi-label">총 배정</div><div class="kpi-num">1,856</div><div class="kpi-sub">ACE 600 · TOP 581 · 성수 675</div></div>
+  <div class="kpi cg"><div class="kpi-label">접수 완료</div><div class="kpi-num">1,242</div><span class="kpi-rate bg">접수율 66.9%</span><div class="kpi-sub">ACE 379 · TOP 417 · 성수 446</div></div>
+  <div class="kpi co"><div class="kpi-label">미작성</div><div class="kpi-num">170</div><span class="kpi-rate bo">미작성률 9.2%</span><div class="kpi-sub">ACE 62 · TOP 62 · 성수 46</div></div>
+  <div class="kpi cr"><div class="kpi-label">취소</div><div class="kpi-num">443</div><span class="kpi-rate br">취소율 23.9%</span><div class="kpi-sub">ACE 159 · TOP 102 · 성수 182</div></div>
+  <div class="kpi cp"><div class="kpi-label">개통대기</div><div class="kpi-num">329</div><span class="kpi-rate bp">출고완료 248</span><div class="kpi-sub">미출고 81건</div></div>
+  <div class="kpi ct"><div class="kpi-label">일 평균 배정</div><div class="kpi-num">232</div><span class="kpi-rate bt">접수 평균 155건/일</span><div class="kpi-sub">영업 8일 기준</div></div>
+</div>
+
+<!-- ② 상담센터 + 도넛 -->
+<div class="sec">📞 상담센터 접수 현황</div>
+<div class="r2 c64">
+  <div class="card"><div class="cbox">
+    <div class="cpad" style="border-right:1px solid #eef0f4;">
+      <h3><span class="dot da"></span>ACE</h3>
+      <div class="crow"><span class="cl">배정</span><span class="cv">600건</span></div>
+      <div class="crow"><span class="cl">접수</span><span class="cv">379건</span></div>
+      <div class="crow"><span class="cl">미작성</span><span class="cv">62건</span></div>
+      <div class="crow"><span class="cl">취소</span><span class="cv">159건</span></div>
+      <div class="pb-wrap"><div class="pb" style="width:63.2%;background:#2563eb;"></div></div>
+      <div class="pb-lbl" style="color:#2563eb;">접수율 63.2%</div>
+    </div>
+    <div class="sep"></div>
+    <div class="cpad" style="border-right:1px solid #eef0f4;">
+      <h3><span class="dot dt"></span>TOP</h3>
+      <div class="crow"><span class="cl">배정</span><span class="cv">581건</span></div>
+      <div class="crow"><span class="cl">접수</span><span class="cv">417건</span></div>
+      <div class="crow"><span class="cl">미작성</span><span class="cv">62건</span></div>
+      <div class="crow"><span class="cl">취소</span><span class="cv">102건</span></div>
+      <div class="pb-wrap"><div class="pb" style="width:71.8%;background:#16a34a;"></div></div>
+      <div class="pb-lbl" style="color:#16a34a;">접수율 71.8%</div>
+    </div>
+    <div class="sep"></div>
+    <div class="cpad">
+      <h3><span class="dot ds"></span>성수</h3>
+      <div class="crow"><span class="cl">배정</span><span class="cv">675건</span></div>
+      <div class="crow"><span class="cl">접수</span><span class="cv">446건</span></div>
+      <div class="crow"><span class="cl">미작성</span><span class="cv">46건</span></div>
+      <div class="crow"><span class="cl">취소</span><span class="cv">182건</span></div>
+      <div class="pb-wrap"><div class="pb" style="width:66.1%;background:#7c3aed;"></div></div>
+      <div class="pb-lbl" style="color:#7c3aed;">접수율 66.1%</div>
+    </div>
+  </div></div>
+  <div class="card ccard">
+    <h3>5월 접수 구성 비율</h3>
+    <canvas id="donutChart" height="195"></canvas>
+  </div>
+</div>
+
+<!-- ③ 영업일 차트 -->
+<div class="sec">📈 영업일별 배정·접수 현황 <span style="font-size:12px;color:#9aaabb;font-weight:400;">(주말 제외 · 평균선 포함)</span></div>
+<div class="card ccard">
+  <h3 style="display:flex;justify-content:space-between;">
+    배정 vs 접수 (8일 기준)
+    <span style="font-size:13px;font-weight:400;">
+      <span style="background:#eff6ff;color:#1d4ed8;padding:3px 9px;border-radius:8px;font-weight:700;margin-right:6px;">배정 평균 232건</span>
+      <span style="background:#f0fdf4;color:#15803d;padding:3px 9px;border-radius:8px;font-weight:700;">접수 평균 155건</span>
+    </span>
+  </h3>
+  <canvas id="dailyChart" height="95"></canvas>
+</div>
+
+<!-- ④ 제휴몰 테이블 -->
+<div class="sec">🏪 제휴몰별 실적 현황</div>
+<div class="card tcard">
+  <table>
+    <thead>
+      <tr>
+        <th style="width:165px;">제휴몰</th>
+        <th style="background:#fef2f2;">25년 4월</th>
+        <th style="background:#eff6ff;">26년 4월</th>
+        <th>전년 比</th>
+        <th style="background:#eff6ff;">5월 개통</th>
+        <th>전월 比</th>
+        <th>개통대기</th>
+        <th>미출고</th>
+        <th>미작성</th>
+        <th>총누적접수</th>
+        <th>담당</th>
+        <th>상태</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="tr-total">
+        <td>전체 합계</td>
+        <td style="background:#fef2f2;">3,582</td>
+        <td style="background:#eff6ff;">2,834</td>
+        <td class="yoy-cell-down yoy-down">▼ -20.9%</td>
+        <td style="background:#eff6ff;font-weight:800;">906</td>
+        <td>32.0%</td>
+        <td>329</td>
+        <td>81</td>
+        <td>170</td>
+        <td>1,405</td>
+        <td>—</td><td>—</td>
+      </tr>
+      <tr class=""><td><strong>티티모바일</strong><span style="font-size:10px;background:#f5f3ff;color:#6d28d9;padding:1px 6px;border-radius:8px;margin-left:4px;font-weight:700;">합산</span></td><td style="background:#fef9f9;">289</td><td style="background:#f0f7ff;">618</td><td class="yoy-cell-up yoy-up">▲ +113.8%</td><td style="background:#f0f7ff;font-weight:700;">220</td><td class="yoy-down">▼ -64.4%</td><td>61</td><td>2</td><td>49</td><td>330</td><td>박진현</td><td><span class="pill p-green">급증</span></td></tr>
+<tr class="tr-sub"><td><strong>└ 티티모바일</strong></td><td style="background:#fef9f9;">287</td><td style="background:#f0f7ff;">610</td><td class="yoy-cell-up yoy-up">▲ +112.5%</td><td style="background:#f0f7ff;font-weight:700;">177</td><td class="yoy-down">▼ -71.0%</td><td>43</td><td>0</td><td>33</td><td>253</td><td>박진현</td><td><span class="pill p-blue">진행</span></td></tr>
+<tr class="tr-sub"><td><strong>└ 유심단독(다이렉트)</strong></td><td style="background:#fef9f9;">2</td><td style="background:#f0f7ff;">8</td><td class="yoy-cell-up yoy-up">▲ +300.0%</td><td style="background:#f0f7ff;font-weight:700;">43</td><td class="yoy-up">▲ +437.5%</td><td>18</td><td>2</td><td>16</td><td>77</td><td>박진현</td><td><span class="pill p-blue">진행</span></td></tr>
+<tr class=""><td><strong>베네피아</strong></td><td style="background:#fef9f9;">678</td><td style="background:#f0f7ff;">485</td><td class="yoy-cell-down yoy-down">▼ -28.5%</td><td style="background:#f0f7ff;font-weight:700;">208</td><td class="yoy-down">▼ -57.1%</td><td>76</td><td>19</td><td>41</td><td>325</td><td>안은혜</td><td><span class="pill p-orange">5월회복</span></td></tr>
+<tr class=""><td><strong>CJ몰</strong></td><td style="background:#fef9f9;">42</td><td style="background:#f0f7ff;">469</td><td class="yoy-cell-up yoy-up">▲ +1016.7%</td><td style="background:#f0f7ff;font-weight:700;">84</td><td class="yoy-down">▼ -82.1%</td><td>93</td><td>9</td><td>31</td><td>208</td><td>박진현</td><td><span class="pill p-blue">진행</span></td></tr>
+<tr class=""><td><strong>SK스토아</strong></td><td style="background:#fef9f9;">696</td><td style="background:#f0f7ff;">318</td><td class="yoy-cell-down yoy-down">▼ -54.3%</td><td style="background:#f0f7ff;font-weight:700;">131</td><td class="yoy-down">▼ -58.8%</td><td>34</td><td>44</td><td>15</td><td>180</td><td>박진현</td><td><span class="pill p-orange">5월회복</span></td></tr>
+<tr class=""><td><strong>이베이</strong></td><td style="background:#fef9f9;">759</td><td style="background:#f0f7ff;">306</td><td class="yoy-cell-down yoy-down">▼ -59.7%</td><td style="background:#f0f7ff;font-weight:700;">58</td><td class="yoy-down">▼ -81.0%</td><td>17</td><td>5</td><td>13</td><td>88</td><td>박진현</td><td><span class="pill p-blue">진행</span></td></tr>
+<tr class=""><td><strong>키즈몰</strong><span style="font-size:10px;background:#f5f3ff;color:#6d28d9;padding:1px 6px;border-radius:8px;margin-left:4px;font-weight:700;">합산</span></td><td style="background:#fef9f9;">732</td><td style="background:#f0f7ff;">399</td><td class="yoy-cell-down yoy-down">▼ -45.5%</td><td style="background:#f0f7ff;font-weight:700;">50</td><td class="yoy-down">▼ -87.5%</td><td>9</td><td>0</td><td>4</td><td>63</td><td>안은혜</td><td><span class="pill p-blue">진행</span></td></tr>
+<tr class="tr-sub"><td><strong>└ 키즈몰</strong></td><td style="background:#fef9f9;">426</td><td style="background:#f0f7ff;">234</td><td class="yoy-cell-down yoy-down">▼ -45.1%</td><td style="background:#f0f7ff;font-weight:700;">37</td><td class="yoy-down">▼ -84.2%</td><td>9</td><td>0</td><td>4</td><td>50</td><td>안은혜</td><td><span class="pill p-blue">진행</span></td></tr>
+<tr class="tr-sub"><td><strong>└ 유심단독(ZEM)</strong></td><td style="background:#fef9f9;">306</td><td style="background:#f0f7ff;">165</td><td class="yoy-cell-down yoy-down">▼ -46.1%</td><td style="background:#f0f7ff;font-weight:700;">13</td><td class="yoy-down">▼ -92.1%</td><td>0</td><td>0</td><td>0</td><td>13</td><td>안은혜</td><td><span class="pill p-blue">진행</span></td></tr>
+<tr class=""><td><strong>갈릭</strong></td><td style="background:#fef9f9;">—</td><td style="background:#f0f7ff;">140</td><td class="yoy-cell-new">신규채널</td><td style="background:#f0f7ff;font-weight:700;">69</td><td class="yoy-down">▼ -50.7%</td><td>19</td><td>0</td><td>6</td><td>94</td><td>박진현</td><td><span class="pill p-purple">신규채널</span></td></tr>
+<tr class=""><td><strong>롯데</strong></td><td style="background:#fef9f9;">32</td><td style="background:#f0f7ff;">60</td><td class="yoy-cell-up yoy-up">▲ +87.5%</td><td style="background:#f0f7ff;font-weight:700;">68</td><td class="yoy-up">▲ +13.3%</td><td>18</td><td>2</td><td>10</td><td>96</td><td>박진현</td><td><span class="pill p-green">증가</span></td></tr>
+<tr class=""><td><strong>티딜</strong></td><td style="background:#fef9f9;">28</td><td style="background:#f0f7ff;">20</td><td class="yoy-cell-down yoy-down">▼ -28.6%</td><td style="background:#f0f7ff;font-weight:700;">14</td><td class="yoy-down">▼ -30.0%</td><td>2</td><td>0</td><td>1</td><td>17</td><td>안은혜</td><td><span class="pill p-blue">진행</span></td></tr>
+<tr class=""><td><strong>수협</strong></td><td style="background:#fef9f9;">17</td><td style="background:#f0f7ff;">14</td><td class="yoy-cell-down yoy-down">▼ -17.6%</td><td style="background:#f0f7ff;font-weight:700;">4</td><td class="yoy-down">▼ -71.4%</td><td>0</td><td>0</td><td>0</td><td>4</td><td>안은혜</td><td><span class="pill p-blue">진행</span></td></tr>
+<tr class=""><td><strong>신세계</strong></td><td style="background:#fef9f9;">41</td><td style="background:#f0f7ff;">5</td><td class="yoy-cell-down yoy-down">▼ -87.8%</td><td style="background:#f0f7ff;font-weight:700;">0</td><td class="yoy-down">▼ -100.0%</td><td>0</td><td>0</td><td>0</td><td>0</td><td>안은혜</td><td><span class="pill p-red">실적없음</span></td></tr>
+
+    </tbody>
+  </table>
+  <div class="ibox">
+    ⚠️ <strong>주요 인사이트</strong> &nbsp;|&nbsp;
+    1~4월 누계 전년 대비 <strong>-21.9% (-3,303건)</strong>.
+    이베이(-59.7%) · SK스토아(-54.3%) · 신세계(-87.8%) 주력 채널 부진.
+    반면 <strong>CJ몰(+1,017%) · 티티(+113.8%) · 롯데(+87.5%)</strong>는 26년 신성장 채널.
+  </div>
+</div>
+
+<!-- ⑤ 전년비 차트 + 담당자 -->
+<div class="sec">📊 전년 比 월별 실적 · 담당자 달성 현황</div>
+<div class="r2 c64">
+  <div class="card ccard">
+    <h3>월별 전년 比 개통 실적 (25년 vs 26년)</h3>
+    <canvas id="yoyChart" height="165"></canvas>
+    <table style="margin-top:14px;">
+      <thead><tr><th>구분</th><th>1월</th><th>2월</th><th>3월</th><th>4월</th><th>5월</th><th>1~4월 누계</th></tr></thead>
+      <tbody>
+        <tr class="yoy-row-25"><td style="font-weight:700;color:#6b7a99;">25년</td><td>3,167</td><td>4,255</td><td>4,092</td><td>3,582</td><td>2,638</td><td style="font-weight:800;">15,096</td></tr>
+        <tr class="yoy-row-26"><td style="font-weight:700;color:#1d4ed8;">26년</td><td style="background:#fef2f2;color:#b91c1c;font-weight:800;">2,416</td><td style="background:#fef2f2;color:#b91c1c;font-weight:800;">1,849</td><td style="background:#f0fdf4;color:#15803d;font-weight:800;">4,694</td><td style="background:#fef2f2;color:#b91c1c;font-weight:800;">2,834</td><td style="color:#9aaabb;">진행중</td><td style="background:#fef2f2;color:#b91c1c;font-weight:800;">11,793</td></tr>
+        <tr class="yoy-row-diff"><td style="color:#6b7a99;">증감</td><td style="color:#b91c1c;">▼-23.7%</td><td style="color:#b91c1c;">▼-56.5%</td><td style="color:#15803d;">▲+14.7%</td><td style="color:#b91c1c;">▼-20.9%</td><td style="color:#9aaabb;">—</td><td style="color:#b91c1c;font-weight:800;">▼-21.9%</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="poc-wrap">
+    <div class="card poc">
+      <div class="poc-name">박진현 <span class="poc-sub">담당 11EA</span></div>
+      <div class="poc-row"><span>당월 목표</span><span>2,476건</span></div>
+      <div class="poc-row"><span>당월 실적</span><span style="color:#2563eb;">587건</span></div>
+      <div class="poc-row"><span>잔여 목표</span><span>1,889건</span></div>
+      <div class="poc-row"><span>추세 마감</span><span style="color:#dc2626;">1,369건</span></div>
+      <div class="pb10"><div class="pbar" style="width:23.7%;background:linear-gradient(90deg,#2563eb,#60a5fa);"></div></div>
+      <div style="text-align:right;font-size:13px;font-weight:800;margin-top:4px;color:#2563eb;">달성률 23.7%</div>
+    </div>
+    <div class="card poc">
+      <div class="poc-name">안은혜 <span class="poc-sub">담당 8EA</span></div>
+      <div class="poc-row"><span>당월 목표</span><span>504건</span></div>
+      <div class="poc-row"><span>당월 실적</span><span style="color:#16a34a;">263건</span></div>
+      <div class="poc-row"><span>잔여 목표</span><span>241건</span></div>
+      <div class="poc-row"><span>추세 마감</span><span style="color:#16a34a;">613건</span></div>
+      <div class="pb10"><div class="pbar" style="width:52.2%;background:linear-gradient(90deg,#16a34a,#4ade80);"></div></div>
+      <div style="text-align:right;font-size:13px;font-weight:800;margin-top:4px;color:#16a34a;">달성률 52.2%</div>
+    </div>
+    <div class="card sumbar">
+      <div><div class="si-lbl">당월 목표</div><div class="si-val">2,980</div></div>
+      <div class="vd"></div>
+      <div><div class="si-lbl">당월 실적</div><div class="si-val" style="color:#2563eb;">906</div></div>
+      <div class="vd"></div>
+      <div><div class="si-lbl">달성률</div><div class="si-val" style="color:#dc2626;">30.4%</div></div>
+      <div style="flex:1;padding-left:4px;">
+        <div style="background:#eef0f4;border-radius:20px;height:10px;overflow:hidden;">
+          <div style="width:30.4%;height:100%;background:linear-gradient(90deg,#2563eb,#60a5fa);border-radius:20px;"></div>
+        </div>
+        <div style="font-size:11px;color:#9aaabb;margin-top:4px;text-align:right;">8일차 기준</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ⑥ 월별 실적 -->
+<div class="sec">📑 2026년 월별 실적 상세</div>
+<div class="r2 c55">
+  <div class="card ccard"><h3>월별 배정 vs 개통</h3><canvas id="monthlyChart" height="195"></canvas></div>
+  <div class="card ccard"><h3>가입유형별 누계 (11,793건)</h3><canvas id="typeChart" height="195"></canvas></div>
+</div>
+<div class="card tcard" style="margin-top:13px;">
+  <table>
+    <thead><tr><th>구분</th><th>누계합</th><th style="background:#fef2f2;">1월</th><th style="background:#fef2f2;">2월</th><th style="background:#f0fdf4;">3월 ▲</th><th style="background:#fef2f2;">4월</th><th style="color:#9aaabb;">5월</th></tr></thead>
+    <tbody>
+      <tr class="tr-total"><td>전체 실적</td><td>11,793</td><td style="background:#fef2f2;color:#b91c1c;font-weight:800;">2,416</td><td style="background:#fef2f2;color:#b91c1c;font-weight:800;">1,849</td><td style="background:#f0fdf4;color:#15803d;font-weight:800;">4,694</td><td style="background:#fef2f2;color:#b91c1c;font-weight:800;">2,834</td><td style="color:#9aaabb;">진행중</td></tr>
+      <tr><td>신규가입</td><td>1,141</td><td colspan="5" style="color:#9aaabb;">월별 내역은 실적현황_26년 참조</td></tr>
+      <tr><td>기기변경</td><td>10,047</td><td colspan="5" style="color:#9aaabb;">월별 내역은 실적현황_26년 참조</td></tr>
+      <tr><td>번호이동</td><td>605</td><td colspan="5" style="color:#9aaabb;">월별 내역은 실적현황_26년 참조</td></tr>
+      <tr style="background:#f8f9fc;"><td style="color:#6b7a99;">배정 (참고)</td><td style="color:#6b7a99;">16,877</td><td style="color:#6b7a99;">3,359</td><td style="color:#6b7a99;">3,438</td><td style="color:#6b7a99;">5,960</td><td style="color:#6b7a99;">4,120</td><td style="color:#9aaabb;">진행중</td></tr>
+    </tbody>
+  </table>
+</div>
+
+</div>
+
+<footer>피에스앤마케팅 제휴영업팀 · New제휴주문관리.xlsx 자동 추출 · 2026년 05월 16일 03:24</footer>
+
+<script>
+const DL=["5/4", "5/6", "5/7", "5/8", "5/11", "5/12", "5/13", "5/14"], DB=[267, 205, 165, 197, 313, 218, 307, 184], DJ=[198, 144, 108, 137, 223, 144, 202, 86], DM=[0, 3, 4, 4, 17, 16, 48, 78], DAB=[232, 232, 232, 232, 232, 232, 232, 232], DAJ=[155, 155, 155, 155, 155, 155, 155, 155];
+const M25=[3167, 4255, 4092, 3582], M26=[2416, 1849, 4694, 2834], BAE26=[3359, 3438, 5960, 4120];
+const YC=["rgba(185,28,28,0.6)", "rgba(185,28,28,0.6)", "rgba(21,128,61,0.65)", "rgba(185,28,28,0.6)"], YB=["#b91c1c", "#b91c1c", "#15803d", "#b91c1c"];
+const TYPEDATA=[10047, 605, 1141];
+
+// 도넛
+new Chart(document.getElementById('donutChart'),{type:'doughnut',data:{
+  labels:['접수완료 (66.9%)','취소 (23.9%)','미작성 (9.2%)'],
+  datasets:[{data:[1242,443,170],backgroundColor:['#16a34a','#dc2626','#ea580c'],borderWidth:0,hoverOffset:8}]
+},options:{responsive:true,cutout:'62%',plugins:{legend:{position:'bottom',labels:{font:{size:13},boxWidth:14,padding:10}}}}});
+
+// 영업일 차트
+new Chart(document.getElementById('dailyChart'),{data:{labels:DL,datasets:[
+  {type:'bar',label:'배정',data:DB,backgroundColor:'rgba(37,99,235,0.5)',borderColor:'#2563eb',borderWidth:1.5,borderRadius:5,order:2},
+  {type:'bar',label:'접수',data:DJ,backgroundColor:'rgba(22,163,74,0.5)',borderColor:'#16a34a',borderWidth:1.5,borderRadius:5,order:2},
+  {type:'bar',label:'미작성',data:DM,backgroundColor:'rgba(234,88,12,0.5)',borderColor:'#ea580c',borderWidth:1.5,borderRadius:5,order:2},
+  {type:'line',label:'배정 평균 232',data:DAB,borderColor:'#2563eb',borderDash:[6,4],borderWidth:2,pointRadius:0,fill:false,order:1},
+  {type:'line',label:'접수 평균 155',data:DAJ,borderColor:'#16a34a',borderDash:[6,4],borderWidth:2,pointRadius:0,fill:false,order:1}
+]},options:{responsive:true,plugins:{legend:{position:'top',labels:{font:{size:12},boxWidth:12,padding:10}}},scales:{x:{grid:{display:false},ticks:{font:{size:12}}},y:{grid:{color:'#eef0f4'},ticks:{font:{size:12}},min:0}}}});
+
+// 전년비 차트
+new Chart(document.getElementById('yoyChart'),{type:'bar',data:{labels:['1월','2월','3월','4월'],datasets:[
+  {label:'25년',data:M25,backgroundColor:'rgba(148,174,212,0.4)',borderColor:'#94aed4',borderWidth:1,borderRadius:4},
+  {label:'26년',data:M26,backgroundColor:YC,borderColor:YB,borderWidth:1.5,borderRadius:4}
+]},options:{responsive:true,plugins:{legend:{position:'top',labels:{font:{size:12},boxWidth:12,padding:10}}},scales:{x:{grid:{display:false},ticks:{font:{size:12}}},y:{grid:{color:'#eef0f4'},ticks:{font:{size:12}}}}}});
+
+// 월별 배정 vs 개통
+new Chart(document.getElementById('monthlyChart'),{data:{labels:['1월','2월','3월','4월'],datasets:[
+  {type:'bar',label:'개통 실적',data:M26,backgroundColor:'rgba(37,99,235,0.55)',borderColor:'#2563eb',borderWidth:1.5,borderRadius:5},
+  {type:'line',label:'배정',data:BAE26,borderColor:'#dc2626',backgroundColor:'rgba(220,38,38,0.07)',borderWidth:2.5,pointRadius:6,pointBackgroundColor:'#dc2626',fill:true,tension:0.3}
+]},options:{responsive:true,plugins:{legend:{position:'top',labels:{font:{size:12},boxWidth:12,padding:10}}},scales:{x:{grid:{display:false},ticks:{font:{size:12}}},y:{grid:{color:'#eef0f4'},ticks:{font:{size:12}}}}}});
+
+// 가입유형
+new Chart(document.getElementById('typeChart'),{type:'doughnut',data:{
+  labels:['기기변경 '+Math.round(TYPEDATA[0]/11793*1000)/10+'%','번호이동 '+Math.round(TYPEDATA[1]/11793*1000)/10+'%','신규가입 '+Math.round(TYPEDATA[2]/11793*1000)/10+'%'],
+  datasets:[{data:TYPEDATA,backgroundColor:['#2563eb','#16a34a','#ea580c'],borderWidth:0,hoverOffset:8}]
+},options:{responsive:true,cutout:'62%',plugins:{legend:{position:'bottom',labels:{font:{size:12},boxWidth:14,padding:10}}}}});
+</script>
+</body>
+</html>
