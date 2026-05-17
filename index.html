@@ -3,356 +3,757 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>제휴주문 접수현황 대시보드 | 2026년 5월</title>
+<title>제휴영업 통합 대시보드</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <style>
-*{box-sizing:border-box;margin:0;padding:0;}
-body{font-family:'Apple SD Gothic Neo','Malgun Gothic',sans-serif;background:#eef0f4;color:#1e2330;font-size:15px;}
-.header{background:linear-gradient(135deg,#0f1f3d 0%,#1a3a6e 100%);color:#fff;padding:20px 32px;display:flex;align-items:center;justify-content:space-between;}
-.header h1{font-size:22px;font-weight:800;letter-spacing:-0.5px;}
-.header p{font-size:13px;color:#94aed4;margin-top:3px;}
-.hright{text-align:right;font-size:13px;color:#94aed4;line-height:1.9;}
-.hright strong{color:#fff;}
-.badge{background:#e94560;color:#fff;padding:3px 10px;border-radius:12px;font-size:11px;font-weight:800;margin-left:8px;vertical-align:middle;}
-.upd{background:#1a3a6e;color:#94aed4;font-size:11px;padding:6px 32px;text-align:right;}
-.wrap{padding:18px 26px;}
-.sec{font-size:12px;font-weight:700;color:#6b7a99;letter-spacing:.8px;text-transform:uppercase;margin:20px 0 10px;display:flex;align-items:center;gap:8px;}
-.sec::after{content:'';flex:1;height:1px;background:#d8dde8;}
-.card{background:#fff;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.07);}
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg:#0d1117;--card:#111827;--card2:#162032;--border:#1e2d45;--border2:#263552;
+  --text:#e8edf5;--sub:#7a8aaa;--sub2:#4a5a7a;
+  --blue:#3b82f6;--green:#22c55e;--red:#ef4444;--orange:#f97316;
+  --purple:#a855f7;--teal:#06b6d4;--yellow:#eab308;--pink:#ec4899;
+  --blue-bg:rgba(59,130,246,.12);--green-bg:rgba(34,197,94,.12);
+  --red-bg:rgba(239,68,68,.12);--orange-bg:rgba(249,115,22,.12);
+  --purple-bg:rgba(168,85,247,.12);--teal-bg:rgba(6,182,212,.12);
+}
+body{background:var(--bg);color:var(--text);font-family:'Malgun Gothic','맑은 고딕',sans-serif;font-size:12px;line-height:1.4;}
+.wrap{max-width:1700px;margin:0 auto;padding:6px 10px;}
 
-/* KPI */
-.kpi-row{display:grid;grid-template-columns:repeat(6,1fr);gap:11px;}
-.kpi{padding:18px 18px 14px;border-radius:12px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.07);border-top:4px solid #d8dde8;}
-.kpi.cb{border-color:#2563eb;}.kpi.cg{border-color:#16a34a;}.kpi.co{border-color:#ea580c;}
-.kpi.cr{border-color:#dc2626;}.kpi.cp{border-color:#7c3aed;}.kpi.ct{border-color:#0891b2;}
-.kpi-label{font-size:12px;font-weight:700;color:#6b7a99;margin-bottom:5px;}
-.kpi-num{font-size:34px;font-weight:900;line-height:1;color:#1e2330;}
-.kpi-rate{display:inline-block;margin-top:6px;font-size:12px;font-weight:700;padding:3px 8px;border-radius:6px;}
-.kpi-sub{font-size:11px;color:#9aaabb;margin-top:5px;}
-.bb{background:#eff6ff;color:#1d4ed8;}.bg{background:#f0fdf4;color:#15803d;}.bo{background:#fff7ed;color:#c2410c;}
-.br{background:#fef2f2;color:#b91c1c;}.bp{background:#f5f3ff;color:#6d28d9;}.bt{background:#ecfeff;color:#0e7490;}
+/* header */
+.hdr{display:flex;align-items:center;justify-content:space-between;padding:7px 12px;background:var(--card);border:1px solid var(--border);margin-bottom:7px;border-radius:8px;}
+.hdr-title{font-size:15px;font-weight:700;}.hdr-title span{color:var(--teal);}
+.hdr-meta{font-size:10px;color:var(--sub);margin-top:2px;}
+.badge{display:inline-block;padding:2px 7px;border-radius:10px;font-size:10px;font-weight:600;}
 
-/* 2단 */
-.r2{display:grid;gap:13px;}
-.r2.c64{grid-template-columns:6fr 4fr;}
-.r2.c55{grid-template-columns:1fr 1fr;}
+/* 상단 5박스 */
+.sum5{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:7px;}
+.sbox{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:7px 11px;position:relative;overflow:hidden;}
+.sbox::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;}
+.sbox.g::before{background:var(--green);}
+.sbox.b::before{background:var(--blue);}
+.sbox.p::before{background:var(--purple);}
+.sbox.r::before{background:var(--red);}
+.sbox.t::before{background:var(--teal);}
+.sbox.o::before{background:var(--orange);}
+.slabel{font-size:9px;color:var(--sub);margin-bottom:1px;}
+.sval{font-size:21px;font-weight:700;line-height:1;}
+.sval.g{color:var(--green);}.sval.b{color:var(--blue);}.sval.p{color:var(--purple);}
+.sval.r{color:var(--red);}.sval.t{color:var(--teal);}.sval.o{color:var(--orange);}
+.ssub{font-size:9px;color:var(--sub);margin-top:2px;}
+.sbar{background:var(--border);border-radius:2px;height:3px;margin-top:3px;}
+.sbar-f{height:3px;border-radius:2px;}
+
+/* section */
+.sec{margin-bottom:7px;}
+.sh{display:flex;align-items:center;gap:7px;margin-bottom:5px;padding-bottom:4px;border-bottom:1px solid var(--border);}
+.st{font-size:12px;font-weight:700;}
+.dot{width:7px;height:7px;border-radius:50%;display:inline-block;margin-right:3px;}
+
+/* grid */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:6px;}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;}
+.g4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:6px;}
+.mb5{margin-bottom:5px;}.mb6{margin-bottom:6px;}
+
+/* card */
+.card{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:9px 11px;}
+.ctitle{font-size:9px;font-weight:700;color:var(--sub);margin-bottom:5px;text-transform:uppercase;letter-spacing:.5px;}
+
+/* stat bar row */
+.sr{display:flex;align-items:center;padding:3px 0;border-bottom:1px solid var(--border);}
+.sr:last-child{border-bottom:none;}
+.sr-rank{font-size:9px;color:var(--sub2);width:14px;flex-shrink:0;}
+.sr-label{font-size:10px;color:var(--sub);flex-shrink:0;}
+.sr-bar-w{flex:1;margin:0 7px;background:var(--border);border-radius:2px;height:4px;}
+.sr-bar{height:4px;border-radius:2px;}
+.sr-val{font-size:11px;font-weight:700;min-width:28px;text-align:right;flex-shrink:0;}
+.sr-pct{font-size:9px;color:var(--sub);min-width:32px;text-align:right;flex-shrink:0;}
+
+/* table */
+table{width:100%;border-collapse:collapse;font-size:10px;}
+th{background:var(--card2);color:var(--sub);font-weight:600;padding:4px 5px;text-align:center;border-bottom:1px solid var(--border2);}
+td{padding:3px 5px;text-align:center;border-bottom:1px solid var(--border);}
+tr:last-child td{border-bottom:none;}
+tr:hover td{background:rgba(255,255,255,.025);}
+td.l{text-align:left;}
+.rk{font-size:9px;color:var(--sub2);}
+
+/* kpi 박스 */
+.kpi-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px;}
+.kpi-item{padding:4px 0;}
+.kpi-label{font-size:9px;color:var(--sub);}
+.kpi-val{font-size:16px;font-weight:700;line-height:1.2;}
+.kpi-sub{font-size:9px;color:var(--sub);}
+.prog{background:var(--border);border-radius:2px;height:5px;margin-top:3px;}
+.prog-f{height:5px;border-radius:2px;}
+.divhr{border:none;border-top:1px solid var(--border);margin:5px 0;}
+
+/* 가입유형 박스 */
+.ga3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;margin-bottom:5px;}
+.ga-item{background:var(--card2);border:1px solid var(--border);border-radius:6px;padding:6px 8px;text-align:center;}
+.ga-label{font-size:9px;color:var(--sub);}
+.ga-val{font-size:17px;font-weight:700;}
+.ga-pct{font-size:9px;color:var(--sub);}
+
+/* 담당자 */
+.rep-card{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:9px 11px;}
+.rep-row{display:flex;align-items:center;padding:3px 0;border-bottom:1px solid var(--border);gap:5px;}
+.rep-row:last-child{border-bottom:none;}
+.rep-rl{font-size:9px;color:var(--sub);width:42px;flex-shrink:0;}
+.rep-bw{flex:1;background:var(--border);border-radius:2px;height:4px;}
+.rep-b{height:4px;border-radius:2px;}
+.rep-rv{font-size:12px;font-weight:700;width:40px;text-align:right;flex-shrink:0;}
+.rep-rp{font-size:9px;width:36px;text-align:right;flex-shrink:0;}
+.ach-w{background:var(--border);border-radius:3px;height:6px;margin-top:5px;}
+.ach-f{height:6px;border-radius:3px;}
 
 /* 상담센터 */
-.cbox{display:grid;grid-template-columns:repeat(3,1fr);}
-.cpad{padding:18px 20px;}
-.cpad h3{font-size:16px;font-weight:800;color:#1e2330;margin-bottom:13px;display:flex;align-items:center;gap:7px;}
-.dot{width:10px;height:10px;border-radius:50%;display:inline-block;}
-.da{background:#2563eb;}.dt{background:#16a34a;}.ds{background:#7c3aed;}
-.crow{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid #f1f3f7;font-size:14px;}
-.crow:last-child{border-bottom:none;}
-.cl{color:#6b7a99;}.cv{font-weight:700;font-size:15px;}
-.pb-wrap{height:8px;background:#eef0f4;border-radius:20px;margin-top:11px;overflow:hidden;}
-.pb{height:100%;border-radius:20px;}
-.pb-lbl{font-size:12px;font-weight:700;text-align:right;margin-top:4px;}
-.sep{width:1px;background:#eef0f4;}
+.cc{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:8px 10px;}
+.cc-name{font-size:11px;font-weight:700;margin-bottom:5px;}
+.cc-row{display:flex;justify-content:space-between;margin-bottom:2px;}
+.cc-item{text-align:center;flex:1;}
+.ci-l{font-size:8px;color:var(--sub);}
+.ci-v{font-size:14px;font-weight:700;}
 
-/* 차트 */
-.ccard{padding:18px 20px;}
-.ccard h3{font-size:15px;font-weight:700;color:#1e2330;margin-bottom:12px;}
+/* chart */
+.ch{position:relative;height:120px;}
+.ch-sm{position:relative;height:90px;}
 
-/* 테이블 */
-.tcard{padding:18px 22px;}
-.tcard h3{font-size:15px;font-weight:700;color:#1e2330;margin-bottom:12px;}
-table{width:100%;border-collapse:collapse;}
-th{background:#f3f5f9;padding:9px 10px;font-size:12px;font-weight:700;color:#4b5670;border-bottom:2px solid #d8dde8;text-align:center;white-space:nowrap;}
-th:first-child{text-align:left;}
-td{padding:9px 10px;font-size:13px;border-bottom:1px solid #eef0f4;text-align:center;color:#1e2330;white-space:nowrap;}
-td:first-child{text-align:left;font-weight:600;}
-tr:hover td{background:#f8f9fc;}
-.tr-total td{background:#eef0f4!important;font-weight:800;font-size:13px;border-top:2px solid #c9cfd9;}
-.tr-sub td{font-size:12px;color:#6b7a99;background:#fafbfd;}
-.tr-sub td:first-child{padding-left:24px;font-weight:500;}
-.yoy-up{color:#15803d;font-weight:800;}.yoy-down{color:#b91c1c;font-weight:800;}
-.yoy-cell-up{background:#f0fdf4;}.yoy-cell-down{background:#fef2f2;}.yoy-cell-new{background:#f5f3ff;color:#6d28d9;font-weight:800;}
-.pill{display:inline-block;padding:3px 9px;border-radius:12px;font-size:11px;font-weight:700;}
-.p-blue{background:#eff6ff;color:#1d4ed8;}.p-green{background:#f0fdf4;color:#15803d;}
-.p-red{background:#fef2f2;color:#b91c1c;}.p-orange{background:#fff7ed;color:#c2410c;}.p-purple{background:#f5f3ff;color:#6d28d9;}
+/* 할인유형 박스 */
+.disc3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;}
+.disc-item{background:var(--card2);border:1px solid var(--border);border-radius:6px;padding:6px 8px;}
+.disc-title{font-size:10px;font-weight:700;margin-bottom:2px;}
+.disc-val{font-size:18px;font-weight:700;}
+.disc-pct{font-size:9px;color:var(--sub);}
 
-/* POC */
-.poc-wrap{display:flex;flex-direction:column;gap:13px;}
-.poc{padding:18px 20px;}
-.poc-name{font-size:17px;font-weight:800;margin-bottom:12px;display:flex;align-items:baseline;gap:8px;}
-.poc-sub{font-size:12px;font-weight:400;color:#9aaabb;}
-.poc-row{display:flex;justify-content:space-between;font-size:14px;padding:6px 0;border-bottom:1px solid #f1f3f7;color:#6b7a99;}
-.poc-row span:last-child{font-weight:700;color:#1e2330;font-size:15px;}
-.pb10{height:10px;background:#eef0f4;border-radius:20px;margin-top:12px;overflow:hidden;}
-.pbar{height:100%;border-radius:20px;}
+/* 제휴몰 × 테이블 */
+.cross-tbl th{font-size:9px;padding:3px 4px;}
+.cross-tbl td{font-size:9px;padding:3px 4px;}
 
-/* 합계바 */
-.sumbar{padding:14px 20px;display:flex;align-items:center;gap:24px;flex-wrap:wrap;}
-.si-lbl{font-size:11px;color:#9aaabb;font-weight:600;}
-.si-val{font-size:26px;font-weight:900;line-height:1.1;}
-.vd{width:1px;background:#eef0f4;height:40px;}
-
-/* 인사이트 */
-.ibox{padding:13px 16px;border-radius:10px;border-left:4px solid #ea580c;background:#fff7ed;font-size:13px;color:#7c2d12;line-height:1.7;margin-top:13px;}
-.ibox strong{color:#c2410c;}
-
-/* 전년비 테이블 */
-.yoy-row-25 td{background:#f8f9fc;color:#6b7a99;font-size:13px;}
-.yoy-row-26 td{font-size:13px;font-weight:600;}
-.yoy-row-diff td{font-size:12px;font-weight:700;}
-
-footer{text-align:center;padding:14px;color:#9aaabb;font-size:11px;border-top:1px solid #d8dde8;margin-top:14px;}
+/* util */
+.txt-g{color:var(--green);}.txt-b{color:var(--blue);}.txt-r{color:var(--red);}
+.txt-o{color:var(--orange);}.txt-p{color:var(--purple);}.txt-t{color:var(--teal);}
+.txt-y{color:var(--yellow);}.txt-s{color:var(--sub);}.txt-pk{color:var(--pink);}
+.fw7{font-weight:700;}.fs9{font-size:9px;}.fs10{font-size:10px;}.fs11{font-size:11px;}
+.fs12{font-size:12px;}.fs14{font-size:14px;}.fs16{font-size:16px;}
+.flex{display:flex;align-items:center;}
+.flex-sb{display:flex;align-items:center;justify-content:space-between;}
+.gap4{gap:4px;}.ta-r{text-align:right;}.ta-c{text-align:center;}
+.mt4{margin-top:4px;}
 </style>
 </head>
 <body>
-
-<div class="header">
-  <div>
-    <h1>제휴주문 접수현황 대시보드 <span class="badge">MAY 2026</span></h1>
-    <p>피에스앤마케팅 · 제휴영업팀</p>
-  </div>
-  <div class="hright">
-    <div>기준일 <strong>2026년 5월 14일</strong></div>
-    <div>영업일 <strong>8일</strong> 경과 / 목표 21일</div>
-    <div>출처: 접수현황_5월 · 배정현황 · 실적현황_26·25년</div>
-  </div>
-</div>
-<div class="upd">최종 업데이트 2026년 05월 16일 03:24</div>
-
 <div class="wrap">
 
-<!-- ① KPI -->
-<div class="sec">📋 5월 누적 접수현황</div>
-<div class="kpi-row">
-  <div class="kpi cb"><div class="kpi-label">총 배정</div><div class="kpi-num">1,856</div><div class="kpi-sub">ACE 600 · TOP 581 · 성수 675</div></div>
-  <div class="kpi cg"><div class="kpi-label">접수 완료</div><div class="kpi-num">1,242</div><span class="kpi-rate bg">접수율 66.9%</span><div class="kpi-sub">ACE 379 · TOP 417 · 성수 446</div></div>
-  <div class="kpi co"><div class="kpi-label">미작성</div><div class="kpi-num">170</div><span class="kpi-rate bo">미작성률 9.2%</span><div class="kpi-sub">ACE 62 · TOP 62 · 성수 46</div></div>
-  <div class="kpi cr"><div class="kpi-label">취소</div><div class="kpi-num">443</div><span class="kpi-rate br">취소율 23.9%</span><div class="kpi-sub">ACE 159 · TOP 102 · 성수 182</div></div>
-  <div class="kpi cp"><div class="kpi-label">개통대기</div><div class="kpi-num">329</div><span class="kpi-rate bp">출고완료 248</span><div class="kpi-sub">미출고 81건</div></div>
-  <div class="kpi ct"><div class="kpi-label">일 평균 배정</div><div class="kpi-num">232</div><span class="kpi-rate bt">접수 평균 155건/일</span><div class="kpi-sub">영업 8일 기준</div></div>
-</div>
-
-<!-- ② 상담센터 + 도넛 -->
-<div class="sec">📞 상담센터 접수 현황</div>
-<div class="r2 c64">
-  <div class="card"><div class="cbox">
-    <div class="cpad" style="border-right:1px solid #eef0f4;">
-      <h3><span class="dot da"></span>ACE</h3>
-      <div class="crow"><span class="cl">배정</span><span class="cv">600건</span></div>
-      <div class="crow"><span class="cl">접수</span><span class="cv">379건</span></div>
-      <div class="crow"><span class="cl">미작성</span><span class="cv">62건</span></div>
-      <div class="crow"><span class="cl">취소</span><span class="cv">159건</span></div>
-      <div class="pb-wrap"><div class="pb" style="width:63.2%;background:#2563eb;"></div></div>
-      <div class="pb-lbl" style="color:#2563eb;">접수율 63.2%</div>
-    </div>
-    <div class="sep"></div>
-    <div class="cpad" style="border-right:1px solid #eef0f4;">
-      <h3><span class="dot dt"></span>TOP</h3>
-      <div class="crow"><span class="cl">배정</span><span class="cv">581건</span></div>
-      <div class="crow"><span class="cl">접수</span><span class="cv">417건</span></div>
-      <div class="crow"><span class="cl">미작성</span><span class="cv">62건</span></div>
-      <div class="crow"><span class="cl">취소</span><span class="cv">102건</span></div>
-      <div class="pb-wrap"><div class="pb" style="width:71.8%;background:#16a34a;"></div></div>
-      <div class="pb-lbl" style="color:#16a34a;">접수율 71.8%</div>
-    </div>
-    <div class="sep"></div>
-    <div class="cpad">
-      <h3><span class="dot ds"></span>성수</h3>
-      <div class="crow"><span class="cl">배정</span><span class="cv">675건</span></div>
-      <div class="crow"><span class="cl">접수</span><span class="cv">446건</span></div>
-      <div class="crow"><span class="cl">미작성</span><span class="cv">46건</span></div>
-      <div class="crow"><span class="cl">취소</span><span class="cv">182건</span></div>
-      <div class="pb-wrap"><div class="pb" style="width:66.1%;background:#7c3aed;"></div></div>
-      <div class="pb-lbl" style="color:#7c3aed;">접수율 66.1%</div>
-    </div>
-  </div></div>
-  <div class="card ccard">
-    <h3>5월 접수 구성 비율</h3>
-    <canvas id="donutChart" height="195"></canvas>
+<!-- ① HEADER -->
+<div class="hdr">
+  <div>
+    <div class="hdr-title"><span>PSM</span> 제휴영업 통합 대시보드</div>
+    <div class="hdr-meta">피에스앤마케팅 제휴영업팀 · 기준일: 2026-05-14 · 당월 영업일 8일 경과 / 22일 · 데이터: 개통리스트(0514).xlsb</div>
+  </div>
+  <div class="flex gap4">
+    <span class="badge" style="background:var(--green-bg);color:var(--green);">개통 907건</span>
+    <span class="badge" style="background:var(--orange-bg);color:var(--orange);">목표달성 27.5%</span>
+    <span class="badge" style="background:var(--purple-bg);color:var(--purple);">배정 1,856건</span>
+    <span class="badge" style="background:var(--red-bg);color:var(--red);">취소 443건</span>
   </div>
 </div>
 
-<!-- ③ 영업일 차트 -->
-<div class="sec">📈 영업일별 배정·접수 현황 <span style="font-size:12px;color:#9aaabb;font-weight:400;">(주말 제외 · 평균선 포함)</span></div>
-<div class="card ccard">
-  <h3 style="display:flex;justify-content:space-between;">
-    배정 vs 접수 (8일 기준)
-    <span style="font-size:13px;font-weight:400;">
-      <span style="background:#eff6ff;color:#1d4ed8;padding:3px 9px;border-radius:8px;font-weight:700;margin-right:6px;">배정 평균 232건</span>
-      <span style="background:#f0fdf4;color:#15803d;padding:3px 9px;border-radius:8px;font-weight:700;">접수 평균 155건</span>
-    </span>
-  </h3>
-  <canvas id="dailyChart" height="95"></canvas>
-</div>
-
-<!-- ④ 제휴몰 테이블 -->
-<div class="sec">🏪 제휴몰별 실적 현황</div>
-<div class="card tcard">
-  <table>
-    <thead>
-      <tr>
-        <th style="width:165px;">제휴몰</th>
-        <th style="background:#fef2f2;">25년 4월</th>
-        <th style="background:#eff6ff;">26년 4월</th>
-        <th>전년 比</th>
-        <th style="background:#eff6ff;">5월 개통</th>
-        <th>전월 比</th>
-        <th>개통대기</th>
-        <th>미출고</th>
-        <th>미작성</th>
-        <th>총누적접수</th>
-        <th>담당</th>
-        <th>상태</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr class="tr-total">
-        <td>전체 합계</td>
-        <td style="background:#fef2f2;">3,582</td>
-        <td style="background:#eff6ff;">2,834</td>
-        <td class="yoy-cell-down yoy-down">▼ -20.9%</td>
-        <td style="background:#eff6ff;font-weight:800;">906</td>
-        <td>32.0%</td>
-        <td>329</td>
-        <td>81</td>
-        <td>170</td>
-        <td>1,405</td>
-        <td>—</td><td>—</td>
-      </tr>
-      <tr class=""><td><strong>티티모바일</strong><span style="font-size:10px;background:#f5f3ff;color:#6d28d9;padding:1px 6px;border-radius:8px;margin-left:4px;font-weight:700;">합산</span></td><td style="background:#fef9f9;">289</td><td style="background:#f0f7ff;">618</td><td class="yoy-cell-up yoy-up">▲ +113.8%</td><td style="background:#f0f7ff;font-weight:700;">220</td><td class="yoy-down">▼ -64.4%</td><td>61</td><td>2</td><td>49</td><td>330</td><td>박진현</td><td><span class="pill p-green">급증</span></td></tr>
-<tr class="tr-sub"><td><strong>└ 티티모바일</strong></td><td style="background:#fef9f9;">287</td><td style="background:#f0f7ff;">610</td><td class="yoy-cell-up yoy-up">▲ +112.5%</td><td style="background:#f0f7ff;font-weight:700;">177</td><td class="yoy-down">▼ -71.0%</td><td>43</td><td>0</td><td>33</td><td>253</td><td>박진현</td><td><span class="pill p-blue">진행</span></td></tr>
-<tr class="tr-sub"><td><strong>└ 유심단독(다이렉트)</strong></td><td style="background:#fef9f9;">2</td><td style="background:#f0f7ff;">8</td><td class="yoy-cell-up yoy-up">▲ +300.0%</td><td style="background:#f0f7ff;font-weight:700;">43</td><td class="yoy-up">▲ +437.5%</td><td>18</td><td>2</td><td>16</td><td>77</td><td>박진현</td><td><span class="pill p-blue">진행</span></td></tr>
-<tr class=""><td><strong>베네피아</strong></td><td style="background:#fef9f9;">678</td><td style="background:#f0f7ff;">485</td><td class="yoy-cell-down yoy-down">▼ -28.5%</td><td style="background:#f0f7ff;font-weight:700;">208</td><td class="yoy-down">▼ -57.1%</td><td>76</td><td>19</td><td>41</td><td>325</td><td>안은혜</td><td><span class="pill p-orange">5월회복</span></td></tr>
-<tr class=""><td><strong>CJ몰</strong></td><td style="background:#fef9f9;">42</td><td style="background:#f0f7ff;">469</td><td class="yoy-cell-up yoy-up">▲ +1016.7%</td><td style="background:#f0f7ff;font-weight:700;">84</td><td class="yoy-down">▼ -82.1%</td><td>93</td><td>9</td><td>31</td><td>208</td><td>박진현</td><td><span class="pill p-blue">진행</span></td></tr>
-<tr class=""><td><strong>SK스토아</strong></td><td style="background:#fef9f9;">696</td><td style="background:#f0f7ff;">318</td><td class="yoy-cell-down yoy-down">▼ -54.3%</td><td style="background:#f0f7ff;font-weight:700;">131</td><td class="yoy-down">▼ -58.8%</td><td>34</td><td>44</td><td>15</td><td>180</td><td>박진현</td><td><span class="pill p-orange">5월회복</span></td></tr>
-<tr class=""><td><strong>이베이</strong></td><td style="background:#fef9f9;">759</td><td style="background:#f0f7ff;">306</td><td class="yoy-cell-down yoy-down">▼ -59.7%</td><td style="background:#f0f7ff;font-weight:700;">58</td><td class="yoy-down">▼ -81.0%</td><td>17</td><td>5</td><td>13</td><td>88</td><td>박진현</td><td><span class="pill p-blue">진행</span></td></tr>
-<tr class=""><td><strong>키즈몰</strong><span style="font-size:10px;background:#f5f3ff;color:#6d28d9;padding:1px 6px;border-radius:8px;margin-left:4px;font-weight:700;">합산</span></td><td style="background:#fef9f9;">732</td><td style="background:#f0f7ff;">399</td><td class="yoy-cell-down yoy-down">▼ -45.5%</td><td style="background:#f0f7ff;font-weight:700;">50</td><td class="yoy-down">▼ -87.5%</td><td>9</td><td>0</td><td>4</td><td>63</td><td>안은혜</td><td><span class="pill p-blue">진행</span></td></tr>
-<tr class="tr-sub"><td><strong>└ 키즈몰</strong></td><td style="background:#fef9f9;">426</td><td style="background:#f0f7ff;">234</td><td class="yoy-cell-down yoy-down">▼ -45.1%</td><td style="background:#f0f7ff;font-weight:700;">37</td><td class="yoy-down">▼ -84.2%</td><td>9</td><td>0</td><td>4</td><td>50</td><td>안은혜</td><td><span class="pill p-blue">진행</span></td></tr>
-<tr class="tr-sub"><td><strong>└ 유심단독(ZEM)</strong></td><td style="background:#fef9f9;">306</td><td style="background:#f0f7ff;">165</td><td class="yoy-cell-down yoy-down">▼ -46.1%</td><td style="background:#f0f7ff;font-weight:700;">13</td><td class="yoy-down">▼ -92.1%</td><td>0</td><td>0</td><td>0</td><td>13</td><td>안은혜</td><td><span class="pill p-blue">진행</span></td></tr>
-<tr class=""><td><strong>갈릭</strong></td><td style="background:#fef9f9;">—</td><td style="background:#f0f7ff;">140</td><td class="yoy-cell-new">신규채널</td><td style="background:#f0f7ff;font-weight:700;">69</td><td class="yoy-down">▼ -50.7%</td><td>19</td><td>0</td><td>6</td><td>94</td><td>박진현</td><td><span class="pill p-purple">신규채널</span></td></tr>
-<tr class=""><td><strong>롯데</strong></td><td style="background:#fef9f9;">32</td><td style="background:#f0f7ff;">60</td><td class="yoy-cell-up yoy-up">▲ +87.5%</td><td style="background:#f0f7ff;font-weight:700;">68</td><td class="yoy-up">▲ +13.3%</td><td>18</td><td>2</td><td>10</td><td>96</td><td>박진현</td><td><span class="pill p-green">증가</span></td></tr>
-<tr class=""><td><strong>티딜</strong></td><td style="background:#fef9f9;">28</td><td style="background:#f0f7ff;">20</td><td class="yoy-cell-down yoy-down">▼ -28.6%</td><td style="background:#f0f7ff;font-weight:700;">14</td><td class="yoy-down">▼ -30.0%</td><td>2</td><td>0</td><td>1</td><td>17</td><td>안은혜</td><td><span class="pill p-blue">진행</span></td></tr>
-<tr class=""><td><strong>수협</strong></td><td style="background:#fef9f9;">17</td><td style="background:#f0f7ff;">14</td><td class="yoy-cell-down yoy-down">▼ -17.6%</td><td style="background:#f0f7ff;font-weight:700;">4</td><td class="yoy-down">▼ -71.4%</td><td>0</td><td>0</td><td>0</td><td>4</td><td>안은혜</td><td><span class="pill p-blue">진행</span></td></tr>
-<tr class=""><td><strong>신세계</strong></td><td style="background:#fef9f9;">41</td><td style="background:#f0f7ff;">5</td><td class="yoy-cell-down yoy-down">▼ -87.8%</td><td style="background:#f0f7ff;font-weight:700;">0</td><td class="yoy-down">▼ -100.0%</td><td>0</td><td>0</td><td>0</td><td>0</td><td>안은혜</td><td><span class="pill p-red">실적없음</span></td></tr>
-
-    </tbody>
-  </table>
-  <div class="ibox">
-    ⚠️ <strong>주요 인사이트</strong> &nbsp;|&nbsp;
-    1~4월 누계 전년 대비 <strong>-21.9% (-3,303건)</strong>.
-    이베이(-59.7%) · SK스토아(-54.3%) · 신세계(-87.8%) 주력 채널 부진.
-    반면 <strong>CJ몰(+1,017%) · 티티(+113.8%) · 롯데(+87.5%)</strong>는 26년 신성장 채널.
+<!-- ② 상단 5박스 -->
+<div class="sum5">
+  <div class="sbox g">
+    <div class="slabel">개통</div>
+    <div class="sval g">907</div>
+    <div class="ssub">목표 3,300 · 달성 27.5%</div>
+    <div class="sbar"><div class="sbar-f" style="width:27.5%;background:var(--green);"></div></div>
+  </div>
+  <div class="sbox p">
+    <div class="slabel">배정</div>
+    <div class="sval p">1,856</div>
+    <div class="ssub">배정→개통 전환 48.9%</div>
+    <div class="sbar"><div class="sbar-f" style="width:48.9%;background:var(--purple);"></div></div>
+  </div>
+  <div class="sbox t">
+    <div class="slabel">접수</div>
+    <div class="sval t">1,242</div>
+    <div class="ssub">배정 대비 66.9%</div>
+    <div class="sbar"><div class="sbar-f" style="width:66.9%;background:var(--teal);"></div></div>
+  </div>
+  <div class="sbox b">
+    <div class="slabel">미작성</div>
+    <div class="sval b">170</div>
+    <div class="ssub">배정 대비 9.2%</div>
+    <div class="sbar"><div class="sbar-f" style="width:9.2%;background:var(--blue);"></div></div>
+  </div>
+  <div class="sbox r">
+    <div class="slabel">취소</div>
+    <div class="sval r">443</div>
+    <div class="ssub">배정 대비 23.9%</div>
+    <div class="sbar"><div class="sbar-f" style="width:23.9%;background:var(--red);"></div></div>
   </div>
 </div>
 
-<!-- ⑤ 전년비 차트 + 담당자 -->
-<div class="sec">📊 전년 比 월별 실적 · 담당자 달성 현황</div>
-<div class="r2 c64">
-  <div class="card ccard">
-    <h3>월별 전년 比 개통 실적 (25년 vs 26년)</h3>
-    <canvas id="yoyChart" height="165"></canvas>
-    <table style="margin-top:14px;">
-      <thead><tr><th>구분</th><th>1월</th><th>2월</th><th>3월</th><th>4월</th><th>5월</th><th>1~4월 누계</th></tr></thead>
-      <tbody>
-        <tr class="yoy-row-25"><td style="font-weight:700;color:#6b7a99;">25년</td><td>3,167</td><td>4,255</td><td>4,092</td><td>3,582</td><td>2,638</td><td style="font-weight:800;">15,096</td></tr>
-        <tr class="yoy-row-26"><td style="font-weight:700;color:#1d4ed8;">26년</td><td style="background:#fef2f2;color:#b91c1c;font-weight:800;">2,416</td><td style="background:#fef2f2;color:#b91c1c;font-weight:800;">1,849</td><td style="background:#f0fdf4;color:#15803d;font-weight:800;">4,694</td><td style="background:#fef2f2;color:#b91c1c;font-weight:800;">2,834</td><td style="color:#9aaabb;">진행중</td><td style="background:#fef2f2;color:#b91c1c;font-weight:800;">11,793</td></tr>
-        <tr class="yoy-row-diff"><td style="color:#6b7a99;">증감</td><td style="color:#b91c1c;">▼-23.7%</td><td style="color:#b91c1c;">▼-56.5%</td><td style="color:#15803d;">▲+14.7%</td><td style="color:#b91c1c;">▼-20.9%</td><td style="color:#9aaabb;">—</td><td style="color:#b91c1c;font-weight:800;">▼-21.9%</td></tr>
-      </tbody>
+<!-- ══════════════════════════════════
+     섹션 1: 개통현황
+══════════════════════════════════ -->
+<div class="sec">
+  <div class="sh">
+    <div class="st"><span class="dot" style="background:var(--green);"></span>개통현황</div>
+    <span class="badge" style="background:var(--green-bg);color:var(--green);">907건</span>
+    <span class="fs9 txt-s">목표 3,300 · 잔여 2,393 · 추세마감 2,114 · 일평균 113.4건</span>
+  </div>
+
+  <!-- Row1: KPI + 가입유형 + 할인유형 -->
+  <div class="mb5" style="display:grid;grid-template-columns:1fr 1.3fr 1.3fr;gap:6px;">
+
+    <!-- KPI -->
+    <div class="card">
+      <div class="ctitle">핵심 KPI</div>
+      <div class="kpi-grid">
+        <div class="kpi-item" style="border-right:1px solid var(--border);padding-right:5px;">
+          <div class="kpi-label">당월 개통</div>
+          <div class="kpi-val txt-g">907</div>
+          <div class="kpi-sub">전월(4월) 2,834건</div>
+        </div>
+        <div class="kpi-item" style="padding-left:5px;">
+          <div class="kpi-label">목표달성률</div>
+          <div class="kpi-val txt-o">27.5%</div>
+          <div class="prog mt4"><div class="prog-f" style="width:27.5%;background:var(--orange);"></div></div>
+        </div>
+        <div class="kpi-item" style="border-right:1px solid var(--border);padding-right:5px;">
+          <div class="kpi-label">일 평균</div>
+          <div class="kpi-val txt-b">113.4</div>
+          <div class="kpi-sub">8일 경과 기준</div>
+        </div>
+        <div class="kpi-item" style="padding-left:5px;">
+          <div class="kpi-label">추세마감</div>
+          <div class="kpi-val txt-r">2,114</div>
+          <div class="kpi-sub">목표 대비 -1,186</div>
+        </div>
+      </div>
+      <div class="divhr"></div>
+      <div class="flex-sb"><span class="fs9 txt-s">잔여</span><span class="fs11 fw7 txt-o">2,393건</span></div>
+      <div class="flex-sb"><span class="fs9 txt-s">개통대기</span><span class="fs11 fw7 txt-b">329건</span></div>
+    </div>
+
+    <!-- 가입유형 -->
+    <div class="card">
+      <div class="ctitle">가입유형 구성</div>
+      <div class="ga3">
+        <div class="ga-item">
+          <div class="ga-label">기기변경</div>
+          <div class="ga-val txt-b">813</div>
+          <div class="ga-pct">89.6%</div>
+          <div class="prog mt4"><div class="prog-f" style="width:89.6%;background:var(--blue);"></div></div>
+        </div>
+        <div class="ga-item">
+          <div class="ga-label">번호이동</div>
+          <div class="ga-val txt-teal" style="color:var(--teal);">69</div>
+          <div class="ga-pct">7.6%</div>
+          <div class="prog mt4"><div class="prog-f" style="width:60%;background:var(--teal);"></div></div>
+        </div>
+        <div class="ga-item">
+          <div class="ga-label">신규가입</div>
+          <div class="ga-val txt-g">25</div>
+          <div class="ga-pct">2.8%</div>
+          <div class="prog mt4"><div class="prog-f" style="width:25%;background:var(--green);"></div></div>
+        </div>
+      </div>
+      <table>
+        <tr><th>유형</th><th>건수</th><th>비율</th></tr>
+        <tr><td class="l">일반기변</td><td class="txt-b fw7">813</td><td>89.6%</td></tr>
+        <tr><td class="l">USIM번호이동</td><td class="txt-t fw7">42</td><td>4.6%</td></tr>
+        <tr><td class="l">USIM신규</td><td class="txt-g fw7">15</td><td>1.7%</td></tr>
+        <tr><td class="l">LTE번호이동</td><td class="txt-t fw7">11</td><td>1.2%</td></tr>
+        <tr><td class="l">010신규</td><td class="txt-g fw7">10</td><td>1.1%</td></tr>
+        <tr><td class="l">기타MNP</td><td class="txt-s">8</td><td>0.9%</td></tr>
+        <tr><td class="l">KT번호이동</td><td class="txt-s">8</td><td>0.9%</td></tr>
+        <tr><td class="l fw7">합계</td><td class="fw7">907</td><td>100%</td></tr>
+      </table>
+    </div>
+
+    <!-- 할인유형 -->
+    <div class="card">
+      <div class="ctitle">할인유형 구성</div>
+      <div class="disc3 mb5">
+        <div class="disc-item">
+          <div class="disc-title txt-o">공시지원금</div>
+          <div class="disc-val txt-o">577</div>
+          <div class="disc-pct">63.5%</div>
+          <div class="prog mt4"><div class="prog-f" style="width:63.5%;background:var(--orange);"></div></div>
+        </div>
+        <div class="disc-item">
+          <div class="disc-title txt-b">선택약정</div>
+          <div class="disc-val txt-b">286</div>
+          <div class="disc-pct">31.5%</div>
+          <div class="prog mt4"><div class="prog-f" style="width:31.5%;background:var(--blue);"></div></div>
+        </div>
+        <div class="disc-item">
+          <div class="disc-title txt-s">무약정</div>
+          <div class="disc-val txt-s">44</div>
+          <div class="disc-pct">4.8%</div>
+          <div class="prog mt4"><div class="prog-f" style="width:20%;background:var(--sub2);"></div></div>
+        </div>
+      </div>
+      <table>
+        <tr><th>할인유형</th><th>건수</th><th>비율</th><th>주요 요금제</th></tr>
+        <tr><td class="l txt-o fw7">공시지원금</td><td class="txt-o fw7">577</td><td>63.5%</td><td class="l txt-s">레귤러플러스(266), 프라임(148)</td></tr>
+        <tr><td class="l txt-b fw7">선택약정</td><td class="txt-b fw7">286</td><td>31.5%</td><td class="l txt-s">레귤러(148), 레귤러플러스(69)</td></tr>
+        <tr><td class="l txt-s fw7">무약정</td><td class="txt-s fw7">44</td><td>4.8%</td><td class="l txt-s">다이렉트5G48(28), 0청년48(16)</td></tr>
+        <tr><td class="l fw7">합계</td><td class="fw7">907</td><td>100%</td><td></td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- Row2: 요금제 TOP + 단말기 TOP -->
+  <div class="g2 mb5">
+    <!-- 요금제 TOP -->
+    <div class="card">
+      <div class="ctitle">요금제별 개통 순위</div>
+      <div class="sr"><span class="sr-rank">1</span><span class="sr-label" style="min-width:110px;">5GX 레귤러플러스</span><div class="sr-bar-w"><div class="sr-bar" style="width:100%;background:var(--orange);"></div></div><span class="sr-val txt-o">335</span><span class="sr-pct">36.9%</span></div>
+      <div class="sr"><span class="sr-rank">2</span><span class="sr-label" style="min-width:110px;">5GX 레귤러</span><div class="sr-bar-w"><div class="sr-bar" style="width:60.3%;background:var(--blue);"></div></div><span class="sr-val txt-b">202</span><span class="sr-pct">22.3%</span></div>
+      <div class="sr"><span class="sr-rank">3</span><span class="sr-label" style="min-width:110px;">5GX 프라임</span><div class="sr-bar-w"><div class="sr-bar" style="width:45.4%;background:var(--green);"></div></div><span class="sr-val txt-g">152</span><span class="sr-pct">16.8%</span></div>
+      <div class="sr"><span class="sr-rank">4</span><span class="sr-label" style="min-width:110px;">다이렉트5G 48</span><div class="sr-bar-w"><div class="sr-bar" style="width:8.4%;background:var(--teal);"></div></div><span class="sr-val txt-t">28</span><span class="sr-pct">3.1%</span></div>
+      <div class="sr"><span class="sr-rank">5</span><span class="sr-label" style="min-width:110px;">0 청년 79</span><div class="sr-bar-w"><div class="sr-bar" style="width:7.8%;background:var(--purple);"></div></div><span class="sr-val txt-p">26</span><span class="sr-pct">2.9%</span></div>
+      <div class="sr"><span class="sr-rank">6</span><span class="sr-label" style="min-width:110px;">ZEM플랜 스마트</span><div class="sr-bar-w"><div class="sr-bar" style="width:6.3%;background:var(--yellow);"></div></div><span class="sr-val txt-y">21</span><span class="sr-pct">2.3%</span></div>
+      <div class="sr"><span class="sr-rank">7</span><span class="sr-label" style="min-width:110px;">0 청년 다이렉트48</span><div class="sr-bar-w"><div class="sr-bar" style="width:4.8%;background:var(--teal);"></div></div><span class="sr-val txt-t">16</span><span class="sr-pct">1.8%</span></div>
+      <div class="sr"><span class="sr-rank">8</span><span class="sr-label" style="min-width:110px;">컴팩트</span><div class="sr-bar-w"><div class="sr-bar" style="width:4.5%;background:var(--sub2);"></div></div><span class="sr-val txt-s">15</span><span class="sr-pct">1.7%</span></div>
+      <div class="sr"><span class="sr-rank">9</span><span class="sr-label" style="min-width:110px;">0 청년 89</span><div class="sr-bar-w"><div class="sr-bar" style="width:4.2%;background:var(--sub2);"></div></div><span class="sr-val txt-s">14</span><span class="sr-pct">1.5%</span></div>
+      <div class="sr"><span class="sr-rank">10</span><span class="sr-label" style="min-width:110px;">5GX 프리미엄(T우주)</span><div class="sr-bar-w"><div class="sr-bar" style="width:3.9%;background:var(--sub2);"></div></div><span class="sr-val txt-s">13</span><span class="sr-pct">1.4%</span></div>
+      <div class="sr"><span class="sr-rank">11</span><span class="sr-label" style="min-width:110px;">LTE Watch(공유)</span><div class="sr-bar-w"><div class="sr-bar" style="width:3.3%;background:var(--sub2);"></div></div><span class="sr-val txt-s">11</span><span class="sr-pct">1.2%</span></div>
+      <div class="sr"><span class="sr-rank txt-s">-</span><span class="sr-label txt-s" style="min-width:110px;">기타</span><div class="sr-bar-w"><div class="sr-bar" style="width:22%;background:var(--sub2);opacity:.4;"></div></div><span class="sr-val txt-s">74</span><span class="sr-pct">8.2%</span></div>
+    </div>
+
+    <!-- 단말기 TOP -->
+    <div class="card">
+      <div class="ctitle">단말기별 개통 순위 (그룹)</div>
+      <div class="sr"><span class="sr-rank">1</span><span class="sr-label" style="min-width:100px;">아이폰17</span><div class="sr-bar-w"><div class="sr-bar" style="width:100%;background:var(--blue);"></div></div><span class="sr-val txt-b">323</span><span class="sr-pct">35.6%</span></div>
+      <div class="sr"><span class="sr-rank">2</span><span class="sr-label" style="min-width:100px;">갤럭시 S25+</span><div class="sr-bar-w"><div class="sr-bar" style="width:30.3%;background:var(--green);"></div></div><span class="sr-val txt-g">98</span><span class="sr-pct">10.8%</span></div>
+      <div class="sr"><span class="sr-rank">3</span><span class="sr-label" style="min-width:100px;">갤럭시 S25</span><div class="sr-bar-w"><div class="sr-bar" style="width:28.8%;background:var(--teal);"></div></div><span class="sr-val txt-t">93</span><span class="sr-pct">10.3%</span></div>
+      <div class="sr"><span class="sr-rank">4</span><span class="sr-label" style="min-width:100px;">갤럭시 S25U</span><div class="sr-bar-w"><div class="sr-bar" style="width:26.3%;background:var(--purple);"></div></div><span class="sr-val txt-p">85</span><span class="sr-pct">9.4%</span></div>
+      <div class="sr"><span class="sr-rank">5</span><span class="sr-label" style="min-width:100px;">갤럭시 A56</span><div class="sr-bar-w"><div class="sr-bar" style="width:23.2%;background:var(--orange);"></div></div><span class="sr-val txt-o">75</span><span class="sr-pct">8.3%</span></div>
+      <div class="sr"><span class="sr-rank">6</span><span class="sr-label" style="min-width:100px;">유심단독</span><div class="sr-bar-w"><div class="sr-bar" style="width:17.6%;background:var(--sub2);"></div></div><span class="sr-val txt-s">57</span><span class="sr-pct">6.3%</span></div>
+      <div class="sr"><span class="sr-rank">7</span><span class="sr-label" style="min-width:100px;">갤럭시 A36</span><div class="sr-bar-w"><div class="sr-bar" style="width:13.3%;background:var(--yellow);"></div></div><span class="sr-val txt-y">43</span><span class="sr-pct">4.7%</span></div>
+      <div class="sr"><span class="sr-rank">8</span><span class="sr-label" style="min-width:100px;">갤럭시 Z폴드6</span><div class="sr-bar-w"><div class="sr-bar" style="width:9.3%;background:var(--pink);"></div></div><span class="sr-val txt-pk">30</span><span class="sr-pct">3.3%</span></div>
+      <div class="sr"><span class="sr-rank">9</span><span class="sr-label" style="min-width:100px;">아이폰15</span><div class="sr-bar-w"><div class="sr-bar" style="width:8.7%;background:var(--sub2);"></div></div><span class="sr-val txt-s">28</span><span class="sr-pct">3.1%</span></div>
+      <div class="sr"><span class="sr-rank txt-s">-</span><span class="sr-label txt-s" style="min-width:100px;">기타</span><div class="sr-bar-w"><div class="sr-bar" style="width:23%;background:var(--sub2);opacity:.4;"></div></div><span class="sr-val txt-s">75</span><span class="sr-pct">8.3%</span></div>
+      <!-- 요금제별 주요 단말기 -->
+      <div class="divhr"></div>
+      <div class="ctitle" style="margin-bottom:3px;">요금제별 주요 단말기</div>
+      <table>
+        <tr><th>요금제</th><th>건수</th><th>1위 단말</th><th>2위 단말</th><th>3위 단말</th></tr>
+        <tr><td class="l">5GX 레귤러플러스</td><td class="fw7">335</td><td class="txt-b">아이폰17 (104)</td><td class="txt-t">갤럭시S25 (79)</td><td class="txt-g">갤럭시S25+ (46)</td></tr>
+        <tr><td class="l">5GX 레귤러</td><td class="fw7">202</td><td class="txt-o">갤럭시A56 (74)</td><td class="txt-y">갤럭시A36 (38)</td><td class="txt-s">아이폰15 (25)</td></tr>
+        <tr><td class="l">5GX 프라임</td><td class="fw7">152</td><td class="txt-b">아이폰17 (45)</td><td class="txt-g">갤럭시S25+ (41)</td><td class="txt-p">갤럭시S25U (32)</td></tr>
+        <tr><td class="l">0 청년 79</td><td class="fw7">26</td><td class="txt-b">아이폰17 (18)</td><td class="txt-b">아이폰17+ (5)</td><td class="txt-t">갤럭시S25 (2)</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     섹션 2: 제휴몰 현황
+══════════════════════════════════ -->
+<div class="sec">
+  <div class="sh">
+    <div class="st"><span class="dot" style="background:var(--blue);"></span>제휴몰 현황</div>
+    <span class="badge" style="background:var(--blue-bg);color:var(--blue);">12개 몰</span>
+    <span class="fs9 txt-s">개통 907건 · 제휴몰별 판매량·순위·요금제·할인유형</span>
+  </div>
+
+  <!-- Row1: 제휴몰 순위 바 + 제휴몰별 할인유형 -->
+  <div class="g2 mb5">
+    <div class="card">
+      <div class="ctitle">제휴몰별 개통 순위</div>
+      <div class="sr"><span class="sr-rank">1</span><span class="sr-label" style="min-width:90px;">베네피아</span><div class="sr-bar-w"><div class="sr-bar" style="width:100%;background:var(--green);"></div></div><span class="sr-val txt-g">208</span><span class="sr-pct">22.9%</span></div>
+      <div class="sr"><span class="sr-rank">2</span><span class="sr-label" style="min-width:90px;">티티모바일</span><div class="sr-bar-w"><div class="sr-bar" style="width:85.1%;background:var(--blue);"></div></div><span class="sr-val txt-b">177</span><span class="sr-pct">19.5%</span></div>
+      <div class="sr"><span class="sr-rank">3</span><span class="sr-label" style="min-width:90px;">SK스토아</span><div class="sr-bar-w"><div class="sr-bar" style="width:63.0%;background:var(--teal);"></div></div><span class="sr-val txt-t">131</span><span class="sr-pct">14.4%</span></div>
+      <div class="sr"><span class="sr-rank">4</span><span class="sr-label" style="min-width:90px;">CJ몰</span><div class="sr-bar-w"><div class="sr-bar" style="width:40.4%;background:var(--orange);"></div></div><span class="sr-val txt-o">84</span><span class="sr-pct">9.3%</span></div>
+      <div class="sr"><span class="sr-rank">5</span><span class="sr-label" style="min-width:90px;">갈릭코퍼레이션</span><div class="sr-bar-w"><div class="sr-bar" style="width:33.2%;background:var(--purple);"></div></div><span class="sr-val txt-p">69</span><span class="sr-pct">7.6%</span></div>
+      <div class="sr"><span class="sr-rank">6</span><span class="sr-label" style="min-width:90px;">롯데ON</span><div class="sr-bar-w"><div class="sr-bar" style="width:32.7%;background:var(--yellow);"></div></div><span class="sr-val txt-y">68</span><span class="sr-pct">7.5%</span></div>
+      <div class="sr"><span class="sr-rank">7</span><span class="sr-label" style="min-width:90px;">이베이</span><div class="sr-bar-w"><div class="sr-bar" style="width:27.9%;background:var(--pink);"></div></div><span class="sr-val txt-pk">58</span><span class="sr-pct">6.4%</span></div>
+      <div class="sr"><span class="sr-rank">8</span><span class="sr-label" style="min-width:90px;">다이렉트(USIM)</span><div class="sr-bar-w"><div class="sr-bar" style="width:21.2%;background:var(--sub2);"></div></div><span class="sr-val txt-s">44</span><span class="sr-pct">4.9%</span></div>
+      <div class="sr"><span class="sr-rank">9</span><span class="sr-label" style="min-width:90px;">키즈몰</span><div class="sr-bar-w"><div class="sr-bar" style="width:17.8%;background:var(--sub2);"></div></div><span class="sr-val txt-s">37</span><span class="sr-pct">4.1%</span></div>
+      <div class="sr"><span class="sr-rank">10</span><span class="sr-label" style="min-width:90px;">티딜</span><div class="sr-bar-w"><div class="sr-bar" style="width:6.7%;background:var(--sub2);"></div></div><span class="sr-val txt-s">14</span><span class="sr-pct">1.5%</span></div>
+      <div class="sr"><span class="sr-rank">11</span><span class="sr-label" style="min-width:90px;">ZEM</span><div class="sr-bar-w"><div class="sr-bar" style="width:6.3%;background:var(--sub2);"></div></div><span class="sr-val txt-s">13</span><span class="sr-pct">1.4%</span></div>
+      <div class="sr"><span class="sr-rank">12</span><span class="sr-label" style="min-width:90px;">수협</span><div class="sr-bar-w"><div class="sr-bar" style="width:1.9%;background:var(--sub2);"></div></div><span class="sr-val txt-s">4</span><span class="sr-pct">0.4%</span></div>
+    </div>
+
+    <!-- 제휴몰별 할인유형 -->
+    <div class="card">
+      <div class="ctitle">제휴몰별 할인유형 구성</div>
+      <table class="cross-tbl">
+        <tr><th>순위</th><th class="l">제휴몰</th><th>개통</th><th class="txt-o">공시지원금</th><th class="txt-b">선택약정</th><th class="txt-s">무약정</th><th>주요유형</th></tr>
+        <tr><td class="rk">1위</td><td class="l fw7">베네피아</td><td>208</td><td class="txt-o fw7">182 (87.5%)</td><td class="txt-b">26</td><td class="txt-s">-</td><td class="txt-o fs9">공시 중심</td></tr>
+        <tr><td class="rk">2위</td><td class="l fw7">티티모바일</td><td>177</td><td class="txt-o fw7">158 (89.3%)</td><td class="txt-b">19</td><td class="txt-s">-</td><td class="txt-o fs9">공시 중심</td></tr>
+        <tr><td class="rk">3위</td><td class="l fw7">SK스토아</td><td>131</td><td class="txt-o">51</td><td class="txt-b fw7">80 (61.1%)</td><td class="txt-s">-</td><td class="txt-b fs9">선약 중심</td></tr>
+        <tr><td class="rk">4위</td><td class="l fw7">CJ몰</td><td>84</td><td class="txt-o fw7">57 (67.9%)</td><td class="txt-b">27</td><td class="txt-s">-</td><td class="txt-o fs9">공시 중심</td></tr>
+        <tr><td class="rk">5위</td><td class="l fw7">갈릭</td><td>69</td><td class="txt-o fw7">65 (94.2%)</td><td class="txt-b">4</td><td class="txt-s">-</td><td class="txt-o fs9">공시 중심</td></tr>
+        <tr><td class="rk">6위</td><td class="l fw7">롯데ON</td><td>68</td><td class="txt-o">26</td><td class="txt-b fw7">42 (61.8%)</td><td class="txt-s">-</td><td class="txt-b fs9">선약 중심</td></tr>
+        <tr><td class="rk">7위</td><td class="l fw7">이베이</td><td>58</td><td class="txt-o">5</td><td class="txt-b fw7">53 (91.4%)</td><td class="txt-s">-</td><td class="txt-b fs9">선약 중심</td></tr>
+        <tr><td class="rk">8위</td><td class="l fw7">다이렉트</td><td>44</td><td class="txt-o">-</td><td class="txt-b">-</td><td class="txt-s fw7">44 (100%)</td><td class="txt-s fs9">무약정 전용</td></tr>
+        <tr><td class="rk">9위</td><td class="l fw7">키즈몰</td><td>37</td><td class="txt-o">16</td><td class="txt-b fw7">21 (56.8%)</td><td class="txt-s">-</td><td class="txt-b fs9">선약 중심</td></tr>
+        <tr><td class="rk">10위</td><td class="l fw7">티딜</td><td>14</td><td class="txt-o fw7">14 (100%)</td><td class="txt-b">-</td><td class="txt-s">-</td><td class="txt-o fs9">공시 전용</td></tr>
+        <tr><td class="rk">11위</td><td class="l fw7">ZEM</td><td>13</td><td class="txt-o">-</td><td class="txt-b fw7">13 (100%)</td><td class="txt-s">-</td><td class="txt-b fs9">선약 전용</td></tr>
+        <tr><td class="rk">12위</td><td class="l fw7">수협</td><td>4</td><td class="txt-o fw7">3</td><td class="txt-b">1</td><td class="txt-s">-</td><td></td></tr>
+        <tr><td></td><td class="l fw7">합계</td><td class="fw7">907</td><td class="txt-o fw7">577</td><td class="txt-b fw7">286</td><td class="txt-s fw7">44</td><td></td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- Row2: 제휴몰별 TOP3 요금제 -->
+  <div class="card mb5">
+    <div class="ctitle">제휴몰별 TOP3 요금제 + 주요 단말기</div>
+    <table>
+      <tr><th>순위</th><th class="l">제휴몰</th><th>개통</th><th>1위 요금제</th><th>2위 요금제</th><th>3위 요금제</th><th>주요 할인유형</th></tr>
+      <tr><td class="rk">1위</td><td class="l fw7 txt-g">베네피아</td><td class="fw7">208</td><td class="txt-o fs9">레귤러플러스 126</td><td class="txt-g fs9">5GX프라임 45</td><td class="txt-b fs9">5GX레귤러 22</td><td class="txt-o fs9">공시(87.5%)</td></tr>
+      <tr><td class="rk">2위</td><td class="l fw7 txt-b">티티모바일</td><td class="fw7">177</td><td class="txt-g fs9">5GX프라임 77</td><td class="txt-o fs9">레귤러플러스 42</td><td class="txt-b fs9">5GX레귤러 22</td><td class="txt-o fs9">공시(89.3%)</td></tr>
+      <tr><td class="rk">3위</td><td class="l fw7 txt-t">SK스토아</td><td class="fw7">131</td><td class="txt-b fs9">5GX레귤러 69</td><td class="txt-o fs9">레귤러플러스 41</td><td class="txt-s fs9">T플랜스페셜 7</td><td class="txt-b fs9">선약(61.1%)</td></tr>
+      <tr><td class="rk">4위</td><td class="l fw7 txt-o">CJ몰</td><td class="fw7">84</td><td class="txt-o fs9">레귤러플러스 38</td><td class="txt-b fs9">5GX레귤러 21</td><td class="txt-g fs9">5GX프라임 16</td><td class="txt-o fs9">공시(67.9%)</td></tr>
+      <tr><td class="rk">5위</td><td class="l fw7 txt-p">갈릭</td><td class="fw7">69</td><td class="txt-o fs9">레귤러플러스 27</td><td class="txt-p fs9">프리미엄T우주 10</td><td class="txt-p fs9">0청년79 9</td><td class="txt-o fs9">공시(94.2%)</td></tr>
+      <tr><td class="rk">6위</td><td class="l fw7 txt-y">롯데ON</td><td class="fw7">68</td><td class="txt-o fs9">레귤러플러스 43</td><td class="txt-s fs9">LTEWatch 10</td><td class="txt-b fs9">5GX레귤러 7</td><td class="txt-b fs9">선약(61.8%)</td></tr>
+      <tr><td class="rk">7위</td><td class="l fw7 txt-pk">이베이</td><td class="fw7">58</td><td class="txt-b fs9">5GX레귤러 51</td><td class="txt-o fs9">레귤러플러스 4</td><td class="txt-s fs9">프라임플러스 1</td><td class="txt-b fs9">선약(91.4%)</td></tr>
+      <tr><td class="rk">8위</td><td class="l fw7">다이렉트</td><td class="fw7">44</td><td class="txt-t fs9">다이렉트5G48 28</td><td class="txt-t fs9">0청년다이렉트 16</td><td class="txt-s fs9">-</td><td class="txt-s fs9">무약정(100%)</td></tr>
+      <tr><td class="rk">9위</td><td class="l fw7">키즈몰</td><td class="fw7">37</td><td class="txt-y fs9">ZEM스마트 8</td><td class="txt-s fs9">T끼리어르신 6</td><td class="txt-o fs9">레귤러플러스 5</td><td class="txt-b fs9">선약(56.8%)</td></tr>
     </table>
   </div>
-  <div class="poc-wrap">
-    <div class="card poc">
-      <div class="poc-name">박진현 <span class="poc-sub">담당 11EA</span></div>
-      <div class="poc-row"><span>당월 목표</span><span>2,476건</span></div>
-      <div class="poc-row"><span>당월 실적</span><span style="color:#2563eb;">587건</span></div>
-      <div class="poc-row"><span>잔여 목표</span><span>1,889건</span></div>
-      <div class="poc-row"><span>추세 마감</span><span style="color:#dc2626;">1,369건</span></div>
-      <div class="pb10"><div class="pbar" style="width:23.7%;background:linear-gradient(90deg,#2563eb,#60a5fa);"></div></div>
-      <div style="text-align:right;font-size:13px;font-weight:800;margin-top:4px;color:#2563eb;">달성률 23.7%</div>
+</div>
+
+<!-- ══════════════════════════════════
+     섹션 3: 할인유형 × 요금제 × 단말기 상세
+══════════════════════════════════ -->
+<div class="sec">
+  <div class="sh">
+    <div class="st"><span class="dot" style="background:var(--orange);"></span>할인유형별 상세 분석</div>
+    <span class="fs9 txt-s">공시지원금 577건 · 선택약정 286건 · 무약정 44건</span>
+  </div>
+  <div class="g3 mb5">
+    <!-- 공시지원금 -->
+    <div class="card">
+      <div class="ctitle">공시지원금 (577건 · 63.5%)</div>
+      <div class="divhr" style="margin-top:0;"></div>
+      <div class="fs9 fw7 txt-o mb5">▸ 요금제 TOP7</div>
+      <table style="margin-bottom:6px;">
+        <tr><th>순위</th><th class="l">요금제</th><th>건수</th><th>비율</th></tr>
+        <tr><td class="rk">1</td><td class="l">5GX 레귤러플러스</td><td class="txt-o fw7">266</td><td>46.1%</td></tr>
+        <tr><td class="rk">2</td><td class="l">5GX 프라임</td><td class="txt-o fw7">148</td><td>25.7%</td></tr>
+        <tr><td class="rk">3</td><td class="l">5GX 레귤러</td><td class="txt-o fw7">54</td><td>9.4%</td></tr>
+        <tr><td class="rk">4</td><td class="l">0 청년 79</td><td class="txt-o fw7">22</td><td>3.8%</td></tr>
+        <tr><td class="rk">5</td><td class="l">0 청년 89</td><td class="txt-o fw7">12</td><td>2.1%</td></tr>
+        <tr><td class="rk">6</td><td class="l">5GX 프리미엄(T우주)</td><td class="txt-o fw7">12</td><td>2.1%</td></tr>
+        <tr><td class="rk">7</td><td class="l">LTE Watch(공유)</td><td class="txt-o fw7">11</td><td>1.9%</td></tr>
+        <tr><td class="rk txt-s">-</td><td class="l txt-s">기타</td><td class="txt-s">52</td><td>9.0%</td></tr>
+      </table>
+      <div class="fs9 fw7 txt-o mb5">▸ 단말기 TOP5</div>
+      <table>
+        <tr><th>순위</th><th class="l">단말기</th><th>건수</th></tr>
+        <tr><td class="rk">1</td><td class="l">아이폰17</td><td class="txt-b fw7">177</td></tr>
+        <tr><td class="rk">2</td><td class="l">갤럭시 S25+</td><td class="txt-g fw7">97</td></tr>
+        <tr><td class="rk">3</td><td class="l">갤럭시 S25 울트라</td><td class="txt-p fw7">82</td></tr>
+        <tr><td class="rk">4</td><td class="l">아이폰17 플러스</td><td class="txt-b fw7">58</td></tr>
+        <tr><td class="rk">5</td><td class="l">갤럭시 S25</td><td class="txt-t fw7">56</td></tr>
+      </table>
     </div>
-    <div class="card poc">
-      <div class="poc-name">안은혜 <span class="poc-sub">담당 8EA</span></div>
-      <div class="poc-row"><span>당월 목표</span><span>504건</span></div>
-      <div class="poc-row"><span>당월 실적</span><span style="color:#16a34a;">263건</span></div>
-      <div class="poc-row"><span>잔여 목표</span><span>241건</span></div>
-      <div class="poc-row"><span>추세 마감</span><span style="color:#16a34a;">613건</span></div>
-      <div class="pb10"><div class="pbar" style="width:52.2%;background:linear-gradient(90deg,#16a34a,#4ade80);"></div></div>
-      <div style="text-align:right;font-size:13px;font-weight:800;margin-top:4px;color:#16a34a;">달성률 52.2%</div>
+
+    <!-- 선택약정 -->
+    <div class="card">
+      <div class="ctitle">선택약정 (286건 · 31.5%)</div>
+      <div class="divhr" style="margin-top:0;"></div>
+      <div class="fs9 fw7 txt-b mb5">▸ 요금제 TOP7</div>
+      <table style="margin-bottom:6px;">
+        <tr><th>순위</th><th class="l">요금제</th><th>건수</th><th>비율</th></tr>
+        <tr><td class="rk">1</td><td class="l">5GX 레귤러</td><td class="txt-b fw7">148</td><td>51.7%</td></tr>
+        <tr><td class="rk">2</td><td class="l">5GX 레귤러플러스</td><td class="txt-b fw7">69</td><td>24.1%</td></tr>
+        <tr><td class="rk">3</td><td class="l">ZEM플랜 스마트</td><td class="txt-b fw7">21</td><td>7.3%</td></tr>
+        <tr><td class="rk">4</td><td class="l">T플랜 스페셜</td><td class="txt-b fw7">9</td><td>3.1%</td></tr>
+        <tr><td class="rk">5</td><td class="l">T끼리 어르신</td><td class="txt-b fw7">6</td><td>2.1%</td></tr>
+        <tr><td class="rk">6</td><td class="l">컴팩트</td><td class="txt-b fw7">5</td><td>1.7%</td></tr>
+        <tr><td class="rk">7</td><td class="l">0 청년 69</td><td class="txt-b fw7">4</td><td>1.4%</td></tr>
+        <tr><td class="rk txt-s">-</td><td class="l txt-s">기타</td><td class="txt-s">24</td><td>8.4%</td></tr>
+      </table>
+      <div class="fs9 fw7 txt-b mb5">▸ 단말기 TOP5</div>
+      <table>
+        <tr><th>순위</th><th class="l">단말기</th><th>건수</th></tr>
+        <tr><td class="rk">1</td><td class="l">갤럭시 A56</td><td class="txt-o fw7">74</td></tr>
+        <tr><td class="rk">2</td><td class="l">갤럭시 A36</td><td class="txt-y fw7">41</td></tr>
+        <tr><td class="rk">3</td><td class="l">갤럭시 S25</td><td class="txt-t fw7">37</td></tr>
+        <tr><td class="rk">4</td><td class="l">아이폰17E</td><td class="txt-b fw7">33</td></tr>
+        <tr><td class="rk">5</td><td class="l">기타</td><td class="txt-s">101</td></tr>
+      </table>
     </div>
-    <div class="card sumbar">
-      <div><div class="si-lbl">당월 목표</div><div class="si-val">2,980</div></div>
-      <div class="vd"></div>
-      <div><div class="si-lbl">당월 실적</div><div class="si-val" style="color:#2563eb;">906</div></div>
-      <div class="vd"></div>
-      <div><div class="si-lbl">달성률</div><div class="si-val" style="color:#dc2626;">30.4%</div></div>
-      <div style="flex:1;padding-left:4px;">
-        <div style="background:#eef0f4;border-radius:20px;height:10px;overflow:hidden;">
-          <div style="width:30.4%;height:100%;background:linear-gradient(90deg,#2563eb,#60a5fa);border-radius:20px;"></div>
+
+    <!-- 무약정 -->
+    <div class="card">
+      <div class="ctitle">무약정 (44건 · 4.8%)</div>
+      <div class="divhr" style="margin-top:0;"></div>
+      <div class="fs9 fw7 txt-s mb5">▸ 요금제</div>
+      <table style="margin-bottom:6px;">
+        <tr><th>순위</th><th class="l">요금제</th><th>건수</th><th>비율</th></tr>
+        <tr><td class="rk">1</td><td class="l">다이렉트5G 48</td><td class="txt-s fw7">28</td><td>63.6%</td></tr>
+        <tr><td class="rk">2</td><td class="l">0 청년 다이렉트 48</td><td class="txt-s fw7">16</td><td>36.4%</td></tr>
+      </table>
+      <div class="fs9 fw7 txt-s mb5">▸ 단말기</div>
+      <table>
+        <tr><th>순위</th><th class="l">단말기</th><th>건수</th></tr>
+        <tr><td class="rk">1</td><td class="l">유심단독 (SKT)</td><td class="txt-s fw7">44</td></tr>
+      </table>
+      <div class="divhr"></div>
+      <div class="fs9 txt-s">※ 무약정 전건 유심단독 판매</div>
+      <div class="fs9 txt-s">※ 다이렉트 채널 전용 운영</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     섹션 4: 배정·접수현황
+══════════════════════════════════ -->
+<div class="sec">
+  <div class="sh">
+    <div class="st"><span class="dot" style="background:var(--purple);"></span>배정·접수현황</div>
+    <span class="badge" style="background:var(--purple-bg);color:var(--purple);">배정 1,856건</span>
+    <span class="fs9 txt-s">접수 1,242 · 미작성 170 · 취소 443</span>
+  </div>
+  <div class="mb5" style="display:grid;grid-template-columns:1.2fr 2fr;gap:6px;">
+    <div class="card">
+      <div class="ctitle">일자별 배정 추이 (5월)</div>
+      <div class="ch"><canvas id="chartBaejung"></canvas></div>
+      <table style="margin-top:5px;">
+        <tr><th>일자</th><th>배정</th><th>누적</th></tr>
+        <tr><td>5/4(일)</td><td class="txt-p fw7">267</td><td class="txt-t">267</td></tr>
+        <tr><td>5/6(화)</td><td class="txt-p fw7">205</td><td class="txt-t">472</td></tr>
+        <tr><td>5/7(수)</td><td class="txt-p fw7">165</td><td class="txt-t">637</td></tr>
+        <tr><td>5/8(목)</td><td class="txt-p fw7">197</td><td class="txt-t">834</td></tr>
+        <tr><td>5/11(일)</td><td class="txt-p fw7">313</td><td class="txt-t">1,147</td></tr>
+        <tr><td>5/12(월)</td><td class="txt-p fw7">218</td><td class="txt-t">1,365</td></tr>
+        <tr><td>5/13(화)</td><td class="txt-p fw7">307</td><td class="txt-t">1,672</td></tr>
+        <tr><td>5/14(수)</td><td class="txt-p fw7">184</td><td class="txt-t">1,856</td></tr>
+      </table>
+    </div>
+    <!-- 상담센터 -->
+    <div>
+      <div class="g3 mb5">
+        <div class="cc">
+          <div class="cc-name txt-b">ACE 상담센터</div>
+          <div class="cc-row">
+            <div class="cc-item"><div class="ci-l">배정</div><div class="ci-v txt-p">600</div></div>
+            <div class="cc-item"><div class="ci-l">접수</div><div class="ci-v txt-b">379</div></div>
+            <div class="cc-item"><div class="ci-l">미작성</div><div class="ci-v txt-o">62</div></div>
+          </div>
+          <div class="cc-row">
+            <div class="cc-item"><div class="ci-l">취소</div><div class="ci-v txt-r">159</div></div>
+            <div class="cc-item"><div class="ci-l">접수율</div><div class="ci-v txt-b" style="font-size:13px;">63.2%</div></div>
+            <div class="cc-item"><div class="ci-l">취소율</div><div class="ci-v txt-r" style="font-size:13px;">26.5%</div></div>
+          </div>
+          <div class="prog mt4"><div class="prog-f" style="width:63.2%;background:var(--blue);"></div></div>
         </div>
-        <div style="font-size:11px;color:#9aaabb;margin-top:4px;text-align:right;">8일차 기준</div>
+        <div class="cc">
+          <div class="cc-name" style="color:var(--teal);">TOP 상담센터</div>
+          <div class="cc-row">
+            <div class="cc-item"><div class="ci-l">배정</div><div class="ci-v txt-p">581</div></div>
+            <div class="cc-item"><div class="ci-l">접수</div><div class="ci-v txt-t">417</div></div>
+            <div class="cc-item"><div class="ci-l">미작성</div><div class="ci-v txt-o">62</div></div>
+          </div>
+          <div class="cc-row">
+            <div class="cc-item"><div class="ci-l">취소</div><div class="ci-v txt-r">102</div></div>
+            <div class="cc-item"><div class="ci-l">접수율</div><div class="ci-v txt-g" style="font-size:13px;">71.8%</div></div>
+            <div class="cc-item"><div class="ci-l">취소율</div><div class="ci-v txt-o" style="font-size:13px;">17.6%</div></div>
+          </div>
+          <div class="prog mt4"><div class="prog-f" style="width:71.8%;background:var(--teal);"></div></div>
+        </div>
+        <div class="cc">
+          <div class="cc-name txt-g">성수 상담센터</div>
+          <div class="cc-row">
+            <div class="cc-item"><div class="ci-l">배정</div><div class="ci-v txt-p">675</div></div>
+            <div class="cc-item"><div class="ci-l">접수</div><div class="ci-v txt-g">446</div></div>
+            <div class="cc-item"><div class="ci-l">미작성</div><div class="ci-v txt-o">46</div></div>
+          </div>
+          <div class="cc-row">
+            <div class="cc-item"><div class="ci-l">취소</div><div class="ci-v txt-r">182</div></div>
+            <div class="cc-item"><div class="ci-l">접수율</div><div class="ci-v txt-g" style="font-size:13px;">66.1%</div></div>
+            <div class="cc-item"><div class="ci-l">취소율</div><div class="ci-v txt-r" style="font-size:13px;">27.0%</div></div>
+          </div>
+          <div class="prog mt4"><div class="prog-f" style="width:66.1%;background:var(--green);"></div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="ctitle">상담센터 비교표</div>
+        <table>
+          <tr><th>센터</th><th>배정</th><th>배정%</th><th>접수</th><th>접수율</th><th>미작성</th><th>취소</th><th>취소율</th></tr>
+          <tr><td class="l fw7 txt-b">ACE</td><td class="txt-p fw7">600</td><td>32.3%</td><td class="txt-b fw7">379</td><td class="txt-b">63.2%</td><td class="txt-o">62</td><td class="txt-r fw7">159</td><td class="txt-r">26.5%</td></tr>
+          <tr><td class="l fw7 txt-t">TOP</td><td class="txt-p fw7">581</td><td>31.3%</td><td class="txt-t fw7">417</td><td class="txt-g fw7">71.8%</td><td class="txt-o">62</td><td class="txt-r fw7">102</td><td class="txt-o">17.6%</td></tr>
+          <tr><td class="l fw7 txt-g">성수</td><td class="txt-p fw7">675</td><td>36.4%</td><td class="txt-g fw7">446</td><td class="txt-g">66.1%</td><td class="txt-o">46</td><td class="txt-r fw7">182</td><td class="txt-r">27.0%</td></tr>
+          <tr><td class="l fw7">합계</td><td class="fw7 txt-p">1,856</td><td>100%</td><td class="fw7">1,242</td><td class="txt-g fw7">66.9%</td><td class="fw7 txt-o">170</td><td class="fw7 txt-r">443</td><td class="txt-r fw7">23.9%</td></tr>
+        </table>
       </div>
     </div>
   </div>
 </div>
 
-<!-- ⑥ 월별 실적 -->
-<div class="sec">📑 2026년 월별 실적 상세</div>
-<div class="r2 c55">
-  <div class="card ccard"><h3>월별 배정 vs 개통</h3><canvas id="monthlyChart" height="195"></canvas></div>
-  <div class="card ccard"><h3>가입유형별 누계 (11,793건)</h3><canvas id="typeChart" height="195"></canvas></div>
-</div>
-<div class="card tcard" style="margin-top:13px;">
-  <table>
-    <thead><tr><th>구분</th><th>누계합</th><th style="background:#fef2f2;">1월</th><th style="background:#fef2f2;">2월</th><th style="background:#f0fdf4;">3월 ▲</th><th style="background:#fef2f2;">4월</th><th style="color:#9aaabb;">5월</th></tr></thead>
-    <tbody>
-      <tr class="tr-total"><td>전체 실적</td><td>11,793</td><td style="background:#fef2f2;color:#b91c1c;font-weight:800;">2,416</td><td style="background:#fef2f2;color:#b91c1c;font-weight:800;">1,849</td><td style="background:#f0fdf4;color:#15803d;font-weight:800;">4,694</td><td style="background:#fef2f2;color:#b91c1c;font-weight:800;">2,834</td><td style="color:#9aaabb;">진행중</td></tr>
-      <tr><td>신규가입</td><td>1,141</td><td colspan="5" style="color:#9aaabb;">월별 내역은 실적현황_26년 참조</td></tr>
-      <tr><td>기기변경</td><td>10,047</td><td colspan="5" style="color:#9aaabb;">월별 내역은 실적현황_26년 참조</td></tr>
-      <tr><td>번호이동</td><td>605</td><td colspan="5" style="color:#9aaabb;">월별 내역은 실적현황_26년 참조</td></tr>
-      <tr style="background:#f8f9fc;"><td style="color:#6b7a99;">배정 (참고)</td><td style="color:#6b7a99;">16,877</td><td style="color:#6b7a99;">3,359</td><td style="color:#6b7a99;">3,438</td><td style="color:#6b7a99;">5,960</td><td style="color:#6b7a99;">4,120</td><td style="color:#9aaabb;">진행중</td></tr>
-    </tbody>
-  </table>
+<!-- ══════════════════════════════════
+     섹션 5: 담당자 현황 (박홍철 제외)
+══════════════════════════════════ -->
+<div class="sec">
+  <div class="sh">
+    <div class="st"><span class="dot" style="background:var(--yellow);"></span>담당자 현황</div>
+    <span class="fs9 txt-s">개통 실적 기준 · 목표(파일) 합계 3,080건 · 사용자 목표 3,300건 기준 달성 27.5%</span>
+  </div>
+  <div class="g2 mb5">
+    <!-- 박진현 -->
+    <div class="rep-card">
+      <div class="flex-sb" style="margin-bottom:5px;">
+        <div>
+          <div style="font-size:13px;font-weight:700;">박진현</div>
+          <div class="fs9 txt-s">11EA 담당 · CJ/이베이/롯데/SK스토아/티티/갈릭 외</div>
+        </div>
+        <div style="text-align:right;">
+          <div class="fs9 txt-s">달성률</div>
+          <div class="fs14 fw7 txt-o">23.7%</div>
+        </div>
+      </div>
+      <div class="rep-row">
+        <div class="rep-rl txt-s">목표</div>
+        <div class="rep-bw"><div class="rep-b" style="width:100%;background:var(--sub2);"></div></div>
+        <div class="rep-rv" style="color:var(--text);">2,476</div>
+        <div class="rep-rp txt-s">기준</div>
+      </div>
+      <div class="rep-row">
+        <div class="rep-rl txt-s">개통실적</div>
+        <div class="rep-bw"><div class="rep-b" style="width:23.7%;background:var(--teal);"></div></div>
+        <div class="rep-rv txt-t">587</div>
+        <div class="rep-rp txt-t">23.7%</div>
+      </div>
+      <div class="rep-row">
+        <div class="rep-rl txt-s">잔여</div>
+        <div class="rep-bw"><div class="rep-b" style="width:76.3%;background:var(--orange);opacity:.5;"></div></div>
+        <div class="rep-rv txt-o">1,889</div>
+        <div class="rep-rp txt-o">76.3%</div>
+      </div>
+      <div class="rep-row">
+        <div class="rep-rl txt-s">추세마감</div>
+        <div class="rep-bw"><div class="rep-b" style="width:55%;background:var(--red);"></div></div>
+        <div class="rep-rv txt-r">1,370</div>
+        <div class="rep-rp txt-r">▼미달</div>
+      </div>
+      <div class="ach-w"><div class="ach-f" style="width:23.7%;background:var(--orange);"></div></div>
+    </div>
+
+    <!-- 안은혜 -->
+    <div class="rep-card">
+      <div class="flex-sb" style="margin-bottom:5px;">
+        <div>
+          <div style="font-size:13px;font-weight:700;">안은혜</div>
+          <div class="fs9 txt-s">8EA 담당 · 베네피아/신세계/키즈몰/수협/티딜/ZEM 외</div>
+        </div>
+        <div style="text-align:right;">
+          <div class="fs9 txt-s">달성률</div>
+          <div class="fs14 fw7 txt-g">52.2%</div>
+        </div>
+      </div>
+      <div class="rep-row">
+        <div class="rep-rl txt-s">목표</div>
+        <div class="rep-bw"><div class="rep-b" style="width:100%;background:var(--sub2);"></div></div>
+        <div class="rep-rv" style="color:var(--text);">504</div>
+        <div class="rep-rp txt-s">기준</div>
+      </div>
+      <div class="rep-row">
+        <div class="rep-rl txt-s">개통실적</div>
+        <div class="rep-bw"><div class="rep-b" style="width:52.2%;background:var(--teal);"></div></div>
+        <div class="rep-rv txt-t">263</div>
+        <div class="rep-rp txt-t">52.2%</div>
+      </div>
+      <div class="rep-row">
+        <div class="rep-rl txt-s">잔여</div>
+        <div class="rep-bw"><div class="rep-b" style="width:47.8%;background:var(--yellow);opacity:.6;"></div></div>
+        <div class="rep-rv txt-y">241</div>
+        <div class="rep-rp txt-y">47.8%</div>
+      </div>
+      <div class="rep-row">
+        <div class="rep-rl txt-s">추세마감</div>
+        <div class="rep-bw"><div class="rep-b" style="width:100%;background:var(--green);"></div></div>
+        <div class="rep-rv txt-g">614</div>
+        <div class="rep-rp txt-g">▲초과</div>
+      </div>
+      <div class="ach-w"><div class="ach-f" style="width:52.2%;background:var(--green);"></div></div>
+    </div>
+  </div>
 </div>
 
+<!-- ══════════════════════════════════
+     섹션 6: 월별 추이
+══════════════════════════════════ -->
+<div class="sec">
+  <div class="sh">
+    <div class="st"><span class="dot" style="background:var(--teal);"></span>월별 실적 추이</div>
+    <span class="fs9 txt-s">2026년 월별 배정·개통 실적 (1~5월)</span>
+  </div>
+  <div class="g2 mb5">
+    <div class="card">
+      <div class="ctitle">월별 배정 / 개통 차트</div>
+      <div class="ch"><canvas id="chartMonthly"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="ctitle">월별 실적 테이블</div>
+      <table>
+        <tr><th>월</th><th>배정</th><th>개통</th><th>배정→개통 전환율</th><th>목표(3,300)</th><th>달성률</th></tr>
+        <tr><td>1월</td><td class="txt-p fw7">3,359</td><td class="txt-g fw7">2,416</td><td class="txt-g">71.9%</td><td class="txt-s">3,300</td><td class="txt-g fw7">73.2%</td></tr>
+        <tr><td>2월</td><td class="txt-p fw7">3,438</td><td class="txt-o fw7">1,849</td><td class="txt-o">53.8%</td><td class="txt-s">3,300</td><td class="txt-o fw7">56.0%</td></tr>
+        <tr><td>3월</td><td class="txt-p fw7">5,960</td><td class="txt-g fw7">4,694</td><td class="txt-g">78.8%</td><td class="txt-s">3,300</td><td class="txt-g fw7">142.2%</td></tr>
+        <tr><td>4월</td><td class="txt-p fw7">4,120</td><td class="txt-g fw7">2,834</td><td class="txt-g">68.8%</td><td class="txt-s">3,300</td><td class="txt-g fw7">85.9%</td></tr>
+        <tr><td><b>5월↗</b></td><td class="txt-p fw7">1,856</td><td class="txt-o fw7">907</td><td class="txt-r">48.8%</td><td class="txt-s">3,300</td><td class="txt-o fw7">27.5%</td></tr>
+      </table>
+      <div class="divhr"></div>
+      <div class="flex-sb">
+        <span class="fs9 txt-s">연누계 개통</span>
+        <span class="fs11 fw7 txt-g">12,700건</span>
+      </div>
+      <div class="flex-sb">
+        <span class="fs9 txt-s">5월 전월比</span>
+        <span class="fs11 fw7 txt-r">-1,927건 (-68.0%)</span>
+      </div>
+    </div>
+  </div>
 </div>
 
-<footer>피에스앤마케팅 제휴영업팀 · New제휴주문관리.xlsx 자동 추출 · 2026년 05월 16일 03:24</footer>
+<!-- footer -->
+<div style="text-align:center;padding:6px;color:var(--sub2);font-size:9px;border-top:1px solid var(--border);">
+  피에스앤마케팅 제휴영업팀 · 기준일 2026-05-14 · 개통현황: 제휴 개통리스트(0514).xlsb / 배정·접수: 접수현황_5월 시트 / 월별: 실적현황_26년 시트
+</div>
+</div>
 
 <script>
-const DL=["5/4", "5/6", "5/7", "5/8", "5/11", "5/12", "5/13", "5/14"], DB=[267, 205, 165, 197, 313, 218, 307, 184], DJ=[198, 144, 108, 137, 223, 144, 202, 86], DM=[0, 3, 4, 4, 17, 16, 48, 78], DAB=[232, 232, 232, 232, 232, 232, 232, 232], DAJ=[155, 155, 155, 155, 155, 155, 155, 155];
-const M25=[3167, 4255, 4092, 3582], M26=[2416, 1849, 4694, 2834], BAE26=[3359, 3438, 5960, 4120];
-const YC=["rgba(185,28,28,0.6)", "rgba(185,28,28,0.6)", "rgba(21,128,61,0.65)", "rgba(185,28,28,0.6)"], YB=["#b91c1c", "#b91c1c", "#15803d", "#b91c1c"];
-const TYPEDATA=[10047, 605, 1141];
+Chart.defaults.color='#7a8aaa';
+Chart.defaults.borderColor='#1e2d45';
 
-// 도넛
-new Chart(document.getElementById('donutChart'),{type:'doughnut',data:{
-  labels:['접수완료 (66.9%)','취소 (23.9%)','미작성 (9.2%)'],
-  datasets:[{data:[1242,443,170],backgroundColor:['#16a34a','#dc2626','#ea580c'],borderWidth:0,hoverOffset:8}]
-},options:{responsive:true,cutout:'62%',plugins:{legend:{position:'bottom',labels:{font:{size:13},boxWidth:14,padding:10}}}}});
+// 일자별 배정
+new Chart(document.getElementById('chartBaejung'),{
+  type:'bar',
+  data:{
+    labels:['5/4','5/6','5/7','5/8','5/11','5/12','5/13','5/14'],
+    datasets:[
+      {label:'일별배정',data:[267,205,165,197,313,218,307,184],backgroundColor:'rgba(168,85,247,.55)',borderColor:'#a855f7',borderWidth:1,borderRadius:2,yAxisID:'y'},
+      {label:'누적',data:[267,472,637,834,1147,1365,1672,1856],type:'line',borderColor:'#06b6d4',backgroundColor:'rgba(6,182,212,.1)',borderWidth:2,pointRadius:2,tension:.3,yAxisID:'y2'}
+    ]
+  },
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},
+    scales:{y:{position:'left',grid:{color:'#1e2d45'},ticks:{maxTicksLimit:4,font:{size:8}}},
+             y2:{position:'right',grid:{display:false},ticks:{maxTicksLimit:4,font:{size:8}}}}}
+});
 
-// 영업일 차트
-new Chart(document.getElementById('dailyChart'),{data:{labels:DL,datasets:[
-  {type:'bar',label:'배정',data:DB,backgroundColor:'rgba(37,99,235,0.5)',borderColor:'#2563eb',borderWidth:1.5,borderRadius:5,order:2},
-  {type:'bar',label:'접수',data:DJ,backgroundColor:'rgba(22,163,74,0.5)',borderColor:'#16a34a',borderWidth:1.5,borderRadius:5,order:2},
-  {type:'bar',label:'미작성',data:DM,backgroundColor:'rgba(234,88,12,0.5)',borderColor:'#ea580c',borderWidth:1.5,borderRadius:5,order:2},
-  {type:'line',label:'배정 평균 232',data:DAB,borderColor:'#2563eb',borderDash:[6,4],borderWidth:2,pointRadius:0,fill:false,order:1},
-  {type:'line',label:'접수 평균 155',data:DAJ,borderColor:'#16a34a',borderDash:[6,4],borderWidth:2,pointRadius:0,fill:false,order:1}
-]},options:{responsive:true,plugins:{legend:{position:'top',labels:{font:{size:12},boxWidth:12,padding:10}}},scales:{x:{grid:{display:false},ticks:{font:{size:12}}},y:{grid:{color:'#eef0f4'},ticks:{font:{size:12}},min:0}}}});
-
-// 전년비 차트
-new Chart(document.getElementById('yoyChart'),{type:'bar',data:{labels:['1월','2월','3월','4월'],datasets:[
-  {label:'25년',data:M25,backgroundColor:'rgba(148,174,212,0.4)',borderColor:'#94aed4',borderWidth:1,borderRadius:4},
-  {label:'26년',data:M26,backgroundColor:YC,borderColor:YB,borderWidth:1.5,borderRadius:4}
-]},options:{responsive:true,plugins:{legend:{position:'top',labels:{font:{size:12},boxWidth:12,padding:10}}},scales:{x:{grid:{display:false},ticks:{font:{size:12}}},y:{grid:{color:'#eef0f4'},ticks:{font:{size:12}}}}}});
-
-// 월별 배정 vs 개통
-new Chart(document.getElementById('monthlyChart'),{data:{labels:['1월','2월','3월','4월'],datasets:[
-  {type:'bar',label:'개통 실적',data:M26,backgroundColor:'rgba(37,99,235,0.55)',borderColor:'#2563eb',borderWidth:1.5,borderRadius:5},
-  {type:'line',label:'배정',data:BAE26,borderColor:'#dc2626',backgroundColor:'rgba(220,38,38,0.07)',borderWidth:2.5,pointRadius:6,pointBackgroundColor:'#dc2626',fill:true,tension:0.3}
-]},options:{responsive:true,plugins:{legend:{position:'top',labels:{font:{size:12},boxWidth:12,padding:10}}},scales:{x:{grid:{display:false},ticks:{font:{size:12}}},y:{grid:{color:'#eef0f4'},ticks:{font:{size:12}}}}}});
-
-// 가입유형
-new Chart(document.getElementById('typeChart'),{type:'doughnut',data:{
-  labels:['기기변경 '+Math.round(TYPEDATA[0]/11793*1000)/10+'%','번호이동 '+Math.round(TYPEDATA[1]/11793*1000)/10+'%','신규가입 '+Math.round(TYPEDATA[2]/11793*1000)/10+'%'],
-  datasets:[{data:TYPEDATA,backgroundColor:['#2563eb','#16a34a','#ea580c'],borderWidth:0,hoverOffset:8}]
-},options:{responsive:true,cutout:'62%',plugins:{legend:{position:'bottom',labels:{font:{size:12},boxWidth:14,padding:10}}}}});
+// 월별
+new Chart(document.getElementById('chartMonthly'),{
+  type:'bar',
+  data:{
+    labels:['1월','2월','3월','4월','5월(진행)'],
+    datasets:[
+      {label:'배정',data:[3359,3438,5960,4120,1856],backgroundColor:'rgba(168,85,247,.5)',borderRadius:3},
+      {label:'개통',data:[2416,1849,4694,2834,907],backgroundColor:'rgba(34,197,94,.6)',borderRadius:3},
+      {label:'목표(3,300)',data:[3300,3300,3300,3300,3300],type:'line',borderColor:'#f97316',borderWidth:1.5,borderDash:[4,3],pointRadius:0,backgroundColor:'transparent'}
+    ]
+  },
+  options:{responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{position:'bottom',labels:{font:{size:8},boxWidth:7,padding:5}}},
+    scales:{x:{ticks:{font:{size:8}}},y:{grid:{color:'#1e2d45'},ticks:{maxTicksLimit:5,font:{size:8}}}}}
+});
 </script>
 </body>
 </html>
